@@ -1,9 +1,10 @@
 # Project lifecycle and ownership
 
 Apply the full lifecycle to a new application or substantial feature. For an existing
-project, inspect actual code, docs, instructions and unrelated edits first. A narrow
-bug fix can enter diagnosis/implementation directly using established requirements;
-do not repeat a full product interview for every small edit.
+project, inspect instructions, working-tree changes, root guidance, the project
+knowledge base, code, tests and relevant docs first. A narrow bug fix can enter
+reproduction/diagnosis directly using established requirements; do not repeat a full
+product interview for every small edit.
 
 The primary chat owns decisions and communication with the human. Use specialist
 subagents in bounded waves within the current concurrency cap. Specialists produce
@@ -12,7 +13,7 @@ agent independently bombard the user or rewrite shared requirements.
 
 | Phase | Primary owner / useful perspective | Output under docs/ | Transition criterion |
 | --- | --- | --- | --- |
-| Intake and research | Coordinator + project_planner | project/requirements.md, decisions/open-questions.md, research/sources.md | Intended outcome, users, scope and material constraints resolved |
+| Intake and project understanding | Coordinator + project_planner + evidence_explorer | One compact project knowledge base when useful; requirements, decisions and research only when scope needs them | Existing stack and conventions are evidenced; intended outcome, users, scope and material constraints are clear |
 | Design and architecture | solution_architect + ux_planner when applicable | architecture/overview.md, architecture/data-and-api.md, design/experience.md, design/wireframes.md | Stack/data/API/UX choices align with confirmed requirements; unresolved decisions explicitly block affected work |
 | Delivery planning | Coordinator + project_planner | project/plan.md, project/task-ledger.md | Dependency-ordered tasks have owners, acceptance criteria and verification plan |
 | Implementation | scoped_implementer / worker + domain skills | Updated affected design/contracts/decisions | Actual artifacts satisfy the assigned behavior; outputs ready for independent inspection |
@@ -25,6 +26,9 @@ agent independently bombard the user or rewrite shared requirements.
 Create only useful documents for the actual scope; combine related records for a small
 project. The table is a convention, not permission to generate empty scaffold files.
 Existing project documents are adapted in place with links/indexes and preserved history.
+Use project-knowledge for the durable source map and synthesis; use project-discovery
+for user requirements and unresolved choices. These skills maintain different evidence
+and should update one canonical project record rather than create parallel wikis.
 
 Each substantial feature receives stable requirement IDs, task IDs and matching test
 or review evidence. The ledger links requirement -> owned change -> verification ->
@@ -36,6 +40,11 @@ recommended option and alternatives. Draft bounded plans/wireframes while answer
 are pending; do not implement dependent guesses or use fake services to imply completion.
 A confirmed scope/plan need not be approved repeatedly. Explicit changes reopen only
 the affected decisions and checks.
+
+For a bug, route through project-qa to reproduce the exact reported symptom at a real
+interface before claiming a cause. For feature work, split into small vertical slices
+with visible acceptance. Review findings separately against repository standards and
+the originating requirement.
 
 For every result, inspect the actual artifact/diff and acceptance evidence. Missing
 output stays in review. A failure routes to the responsible layer: misunderstood

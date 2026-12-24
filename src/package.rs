@@ -95,9 +95,10 @@ pub fn validate(input: &Path) -> Result<Value> {
         .follow_links(false)
         .into_iter()
         .filter_entry(|e| {
-            ![".git", "target", "__pycache__"]
+            !([".git", "target", "__pycache__"]
                 .iter()
                 .any(|n| e.file_name() == *n)
+                || (e.depth() == 1 && e.file_type().is_dir() && e.file_name() == "support"))
         });
     let mut count = 0;
     for entry in walker {
@@ -129,12 +130,15 @@ pub fn validate(input: &Path) -> Result<Value> {
                 if target.is_empty() || target.contains("://") || target.starts_with("mailto:") {
                     continue;
                 }
+                let source = path
+                    .strip_prefix(&root)
+                    .map_err(|_| "Package path escaped root")?;
                 let resolved = path
                     .parent()
                     .ok_or("Missing parent")?
                     .join(target)
                     .canonicalize()
-                    .map_err(|_| "Markdown link missing")?;
+                    .map_err(|_| format!("Markdown link missing in {}", source.display()))?;
                 require(
                     resolved.starts_with(&root) && resolved.is_file(),
                     "Markdown target escapes package",

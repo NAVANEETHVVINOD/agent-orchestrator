@@ -6,6 +6,11 @@ description: Run scoped project-native checks and actual end-to-end acceptance j
 # Project Qa
 
 Read requirements, acceptance criteria, actual code and project tooling. Define and run relevant build/lint/type/unit/integration and E2E checks in the authorized environment.
+For a reported defect, first establish a red-capable reproduction of the user's exact
+symptom at the smallest useful public seam. Confirm the reproduction goes red before
+forming a root-cause claim. For feature work, verify a narrow end-to-end slice before
+expanding to adjacent behavior. If a reliable loop cannot be built, report that limit
+and continue only with work independent of the missing evidence.
 E2E is a real consumer journey through the affected boundaries: browser/device, API-to-persistence, CLI or library consumption as appropriate. Include meaningful negative/auth/error paths. Distinguish mocks from live dependencies; skipped required E2E blocks pre-push acceptance.
 Preserve unrelated work. Test fixtures/generated evidence may be written only to agreed locations; do not change production source to hide failures. Avoid broad costly checks, installers and production/third-party mutations without applicable authority.
 Report exact commands, environment, current revision/source fingerprint, actual passed/failed/skipped/unverified outcomes and sanitized artifact links under docs/quality/. Never fabricate a pass from another agent's claim.

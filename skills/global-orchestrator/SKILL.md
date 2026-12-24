@@ -5,10 +5,62 @@ description: Plan and deliver software projects through requirements questions, 
 
 # Global orchestrator
 
-Use the current chat as the coordinator: own requirements, decisions, integration
-and completion. Read applicable project guidance and inspect existing edits. Define
-observable acceptance criteria before choosing tools. Work directly on small or
-dependent steps; this skill requests delegation when independent subtasks justify it.
+## Choose the smallest effective workflow
+
+Start with the requested outcome, observable acceptance check and affected systems.
+Read relevant project guidance and preserve existing work. Pick the route from risk,
+dependencies and scope. Do not expand a small fix into a full project lifecycle.
+
+- **Direct** - one bounded question or tightly coupled edit. Inspect, act and check.
+  Skip team setup, extra documents and capability research unless needed.
+- **Coordinated** - independent questions or deliverables. Delegate scoped read-only
+  evidence gathering, identify dependencies, then integrate and verify. Parallelize
+  writes only with separate ownership and a clear integration point.
+- **High impact** - sensitive data, migrations, releases or broad changes. Add the
+  relevant specialist and independent checks. Record rollback and stop conditions
+  before irreversible work. Existing authorization and host rules still apply.
+
+Reassess when evidence changes. Resolve routine choices locally. Surface a decision
+only when it changes the outcome, permission, risk or cost materially. Continue
+independent work while a dependency is blocked. Explain decisions through evidence,
+tradeoffs and observable results.
+
+## Route to the relevant skill
+
+Load only the specialist skill that addresses the current stage. Use this map to avoid
+running the whole catalog for every task.
+
+| Need | Skill |
+| --- | --- |
+| Clarify a new project or material requirements | project-discovery |
+| Build or refresh durable project context; evaluate retrieval only if needed | project-knowledge |
+| Plan architecture, data/API boundaries, or relevant UX | project-design |
+| Compare, create or adopt a skill, profile or MCP capability | capability-manager, then plugin-safety-review for the selected source |
+| Control an application without an adequate supported interface | integration-builder |
+| Reproduce a bug or verify behavior/E2E | project-qa |
+| Challenge claims, APIs, implementation and acceptance evidence | project-evidence-review |
+| Inspect trust boundaries and concrete application vulnerabilities | project-security |
+| Update canonical docs and links | project-documentation |
+| Prepare or assess CI, PR and release evidence | project-release |
+| Evaluate bounded repeated route proposals | decision-routing |
+| Handle business, legal or finance drafts and calculations | business-operations |
+
+Use a domain skill alongside the smallest useful worker/reviewer perspective. A
+capability review does not imply installation; QA and evidence review do not replace
+each other; project knowledge does not imply automatic indexing or a vector service.
+
+## Model proposal and host authority
+
+Give the model the user's goal, relevant project evidence and a fresh capability
+snapshot supplied by the host. The model may draft questions, requirements,
+dependencies, task scopes and candidate routes. The host alone checks live agent/tool
+availability, identity, permissions and data scope before dispatching work. A profile
+or skill name in a proposal is not proof that the host can call it. Workers receive a
+bounded assignment and return artifacts, exact commands/results and findings for
+inspection. The Rust kernel validates records; it does not invoke models or agents,
+grant permission, persist tasks or verify reported evidence. Read the
+[host adapter contract](../../docs/ADAPTER-CONTRACT.md) when designing a new provider
+or runtime integration.
 
 ## Project lifecycle
 
@@ -32,6 +84,12 @@ Keep a single canonical project record under docs/. Read
 stack-dependent planning, and [references/documentation-policy.md](references/documentation-policy.md)
 for documentation ownership. Preserve required loader/framework files at their required
 locations and link them to docs; do not blindly relocate every Markdown file.
+
+For a substantial or multi-session project, create or refresh one compact project
+knowledge base with verified stack, component map, important commands, safety/data
+boundaries, open decisions and links to canonical docs. Use project-knowledge for this
+source-grounded summary. Small fixes can rely on direct reads and existing docs. Do not
+copy entire files into the summary or add a competing project overview.
 
 Implementation, output review, QA/security/evidence checks, fixes and documentation form
 a repeated loop. A failure may require changing the owning requirement/design/code layer.
@@ -81,11 +139,11 @@ specialist skill is unavailable, follow the same source/scope/verification bound
 Use project-knowledge or equivalent scoped planning for optional retrieval/RAG only
 when the corpus and measured need justify it. Keep knowledge/indexes project-isolated.
 Use decision-routing when bounded repeated routing benefits from a measured model;
-Jev/Laya-style scores propose routes and cannot grant authority or pass quality gates.
+Model scores propose routes and cannot grant authority or pass quality gates.
 Neither capability is automatically connected, trained, indexed or installed.
 
 Read [references/capability-routing.md](references/capability-routing.md) when a task
-combines plugins, MCP, agent communication, multiple chats or external A2A services.
+needs provider selection, quota checks, MCP, agent handoffs or external A2A.
 
 ## Dispatch and communicate
 

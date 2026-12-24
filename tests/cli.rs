@@ -51,7 +51,10 @@ fn copy(source: &Path, target: &Path) {
     for item in fs::read_dir(source).unwrap() {
         let item = item.unwrap();
         let name = item.file_name();
-        if ["target", ".git", "__pycache__"].iter().any(|n| name == *n) {
+        if ["target", ".git", "__pycache__", "support"]
+            .iter()
+            .any(|n| name == *n)
+        {
             continue;
         }
         let dst = target.join(name);
@@ -93,6 +96,19 @@ fn package_real_consumer_and_crlf_validation() {
     success(run(&["validate-package", "--root", f.path()]));
     fs::write(f.0.join("auth.json"), "{}").unwrap();
     blocked(run(&["validate-package", "--root", f.path()]));
+}
+
+#[test]
+fn ignored_support_material_is_not_part_of_the_plugin_package() {
+    let f = Fixture::new();
+    copy(Path::new(env!("CARGO_MANIFEST_DIR")), &f.0);
+    let support = f.0.join("support");
+    fs::create_dir_all(&support).unwrap();
+    fs::write(support.join("README.md"), "[local archive](missing.zip)\n").unwrap();
+    fs::write(support.join("auth.json"), "{}\n").unwrap();
+
+    let result = success(run(&["validate-package", "--root", f.path()]));
+    assert!(result["manifest_and_paths"] == "passed");
 }
 #[test]
 fn missing_markdown_target_blocks() {

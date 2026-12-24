@@ -9,7 +9,8 @@ with hierarchical scoped delegation, adapted to each project's platform and lang
 ```mermaid
 flowchart TD
   U[User outcome and constraints] --> C[Coordinator and live task ledger]
-  C --> Q[Planner consolidates specialist questions]
+  C --> Ctx[Inspect instructions, code, tests and canonical docs; refresh project knowledge when useful]
+  Ctx --> Q[Planner consolidates specialist questions]
   Q --> D{Material requirements resolved?}
   D -->|No| U
   D -->|Yes| A[Architecture and data contracts]
@@ -28,30 +29,47 @@ flowchart TD
   V --> C
 ```
 
+## Model, host, worker and kernel boundary
+
+The coordinator gives the model the goal, relevant project context and a
+host-verified snapshot of capabilities. The model drafts requirements, dependencies,
+task scopes and candidate routes. The host checks those proposals against live
+identity, permission and capability state, then dispatches bounded assignments to
+agents it can actually call. Workers return concrete artifacts and exact outcomes.
+The coordinator and reviewers inspect those artifacts and the current-source checks.
+
+Rust validates bounded records and proposes work; it does not invoke a model, discover
+live tools, authorize actions, dispatch workers or prove reported checks. The
+provider-neutral contract and its implementation status are in the
+[host adapter contract](ADAPTER-CONTRACT.md).
+
 ## Role and capability mapping
 
 Fourteen optional profiles are in `assets/codex-agent-profiles`; see the
 [project planner profile](../assets/codex-agent-profiles/project_planner.toml) as an example.
 Use actual callable host roles or scoped native fallbacks. Profile files alone do
 not establish availability. The coordinator owns user questions and goal/checklist
-updates; a separate agent is unnecessary merely to tick a task.
+updates; a separate agent is unnecessary merely to tick a task. The scope column is
+a suggested assignment boundary, not an enforced sandbox or host permission.
+Domain-specific skills are optional leaves. They are loaded only when the user task
+requires that domain; the global route makes no business-only assumption.
 
-| Responsibility | Existing role | Skills/tools | Required output/gate |
+| Responsibility | Existing role | Skills/tools | Required output/gate | Suggested scope |
 | --- | --- | --- | --- |
-| Questions and requirements | project_planner | project-discovery; capability inventory | Confirmed scope, material unknowns and acceptance criteria |
-| Source exploration | evidence_explorer | Native file/search tools; primary docs | File/symbol evidence and uncertainty |
-| Architecture/API/data | solution_architect | project-design; verified stack/database tools | Contracts, trust boundaries and confirmed decisions |
-| UX and visual planning | ux_planner | project-design; reviewed UI UX Pro Max; connected design tools | Journeys, pages/sections/layout, wireframes and accessibility criteria |
-| Capability research | capability_researcher | capability-manager; plugin-safety-review | Pinned source/license, reuse options, cost, permissions and test plan |
-| Frontend/backend/database code | scoped_implementer | Relevant coding/data skills and authorized tools | Owned changes, observable behavior and actual checks |
-| Correctness review | verification_reviewer | Actual source/diff/artifacts | Independent findings and regression assessment |
-| Evidence review | evidence_reviewer | project-evidence-review; primary API sources | Challenge invented results/APIs, harmful hardcoding and fake production behavior |
-| Security | security_auditor | project-security; scoped advisory evidence | Confirmed findings, fixes and verification |
-| QA/E2E | qa_executor | project-qa; actual CLI/browser/native tests | Exact-source positive/negative journeys and truthful outcomes |
-| Documentation | documentation_maintainer | project-documentation | Current narrative docs; required entry files remain in place |
-| CI/CD and release | release_engineer | project-release; actual GitHub/delivery tools | Local E2E before feature push; current hosted CI before merge |
-| PR gate | pr_auditor | Actual head, diff, checks and rules | Current revision, independent review and release evidence |
-| Business/legal/finance | business_analyst | business-operations; approved records/calculations | Jurisdiction/date/currency/scope, sources and reproducible calculations |
+| Questions and requirements | project_planner | project-discovery; capability inventory | Confirmed scope, material unknowns and acceptance criteria | Read-only |
+| Source exploration | evidence_explorer | Native file/search tools; primary docs | File/symbol evidence and uncertainty | Read-only |
+| Architecture/API/data | solution_architect | project-design; verified stack/database tools | Contracts, trust boundaries and confirmed decisions | Read-only |
+| UX and visual planning | ux_planner | project-design; reviewed UI UX Pro Max; connected design tools | Journeys, pages/sections/layout, wireframes and accessibility criteria | Read-only |
+| Capability research | capability_researcher | capability-manager; plugin-safety-review | Pinned source/license, reuse options, cost, permissions and test plan | Read-only |
+| Frontend/backend/database code | scoped_implementer | Relevant coding/data skills and authorized tools | Owned changes, observable behavior and actual checks | Assigned workspace paths |
+| Correctness review | verification_reviewer | Actual source/diff/artifacts | Independent findings and regression assessment | Read-only |
+| Evidence review | evidence_reviewer | project-evidence-review; primary API sources | Challenge invented results/APIs, harmful hardcoding and fake production behavior | Read-only |
+| Security | security_auditor | project-security; scoped advisory evidence | Confirmed findings, fixes and verification | Read-only |
+| QA/E2E | qa_executor | project-qa; actual CLI/browser/native tests | Exact-source positive/negative journeys and truthful outcomes | Assigned fixtures/evidence paths |
+| Documentation | documentation_maintainer | project-documentation | Current narrative docs; required entry files remain in place | Assigned docs paths |
+| CI/CD and release | release_engineer | project-release; actual GitHub/delivery tools | Local E2E before feature push; current hosted CI before merge | Assigned delivery files; external actions separately authorized |
+| PR gate | pr_auditor | Actual head, diff, checks and rules | Current revision, independent review and release evidence | Read-only |
+| Business/legal/finance | business_analyst | business-operations; approved records/calculations | Jurisdiction/date/currency/scope, sources and reproducible calculations | Read-only |
 
 Frontend/backend/database specialists can be separate implementer instances with
 disjoint ownership. A Flutter screen, Rust service and SQL migration receive different
