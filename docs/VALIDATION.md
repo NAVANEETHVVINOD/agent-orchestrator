@@ -81,8 +81,7 @@ passed all seven jobs before merge. PR #8 is [merged](https://github.com/NAVANEE
 The previous 0.2.0 source passed 21 Windows and 23 hosted Linux tests. Its debug target
 once hit LNK1104 output access failures; a clean isolated build and release suite
 passed without disabling checks. The 0.3.0 isolated/debug and release runs above passed.
-Package helpers use Rust. No CO_OP desktop application was rewritten or executed here;
-source-grounded adaptation limits are in [CO-OP-ADAPTATION.md](CO-OP-ADAPTATION.md).
+Package helpers use Rust; external application execution is outside this package check.
 
 Archives exclude build outputs, Git internals, caches, credentials and personal config.
 BUILD-INFO.json indexes authored source hashes; archive checksums and consumer checks

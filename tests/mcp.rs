@@ -1,5 +1,5 @@
 //! Actual compiled-binary MCP journeys. Plans/check claims are synthetic fixtures;
-//! these tests verify the local planning protocol, not Fusion or agent execution.
+//! these tests verify the local planning protocol, not external app or agent execution.
 use agent_orchestrator::mcp::{
     BoundedTransport, FRAME_LIMIT, FRAME_TIMEOUT, OUTSTANDING_LIMIT, RECORD_LIMIT,
 };

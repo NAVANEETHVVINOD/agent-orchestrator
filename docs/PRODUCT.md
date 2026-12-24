@@ -58,11 +58,10 @@ The [official Rust MCP SDK](https://github.com/modelcontextprotocol/rust-sdk/tre
 is pinned to rmcp 3.5.0 for the selected stateless stdio facade; registry artifact
 provenance and license are checked separately from repository examples. Its Windows
 debug/release subprocess consumer tests and independent review pass; hosted cross-platform
-CI is still pending. CO_OP and CLI-Anything
-patterns and exclusions are documented in the source analysis. Fusion is the selected
-first app assessment target and already offers official MCP; no connection or real CAD
-E2E has occurred. Use open-source designs as references and author our own Rust code;
-do not port complete frameworks or copy data merely to change the license.
+CI is still pending. Application adapters stay project-scoped and use a host-supported
+API or MCP when one is available; this package does not bundle app-specific runtime
+connections. Use open-source designs as references and author our own Rust code; do not
+port complete frameworks or copy data merely to change the license.
 
 ## Delivery contract
 

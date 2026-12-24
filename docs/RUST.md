@@ -68,8 +68,8 @@ under docs/quality/; keep executable source/tests outside that excluded director
 Snapshot execute-mode semantics follow the host; regenerate evidence on a different OS.
 
 The Rust migration replaces the package's Python checker/validator scripts and tests.
-It does not rewrite the reference CO_OP desktop application. External researched
-projects such as Laya may still have their own Python runtime; none is bundled here.
+It does not rewrite external applications. External researched projects such as Laya
+may still have their own Python runtime; none is bundled here.
 New planning and protocol implementation is authored in Rust from protocol behavior
 and architecture references. No complete Python agent framework or UI/UX runtime is
 ported or bundled. Product source is Apache-2.0; rmcp's published SDK artifact is

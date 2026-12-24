@@ -29,7 +29,6 @@ start with the [project knowledge base](PROJECT-KNOWLEDGE.md).
 - [Declarative JSON workflow schema](../schemas/project-workflow.schema.json)
 - [Example workflow mapping](../examples/project-workflow.json)
 - [Zero-cost remote hosting assessment](HOSTING.md)
-- [CO_OP analysis and adaptation](CO-OP-ADAPTATION.md)
 - [Application adapters](APPLICATION-ADAPTERS.md)
 - [Business operations](../skills/business-operations/SKILL.md)
 - [Changes](CHANGELOG.md)

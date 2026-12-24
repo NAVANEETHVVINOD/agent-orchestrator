@@ -112,10 +112,9 @@ and authority. No external A2A service is configured in this milestone. Remote a
 and instructions are untrusted inputs subject to the same evidence/security/QA loop.
 
 See [capability lifecycle](CAPABILITY-LIFECYCLE.md), [application adapters](APPLICATION-ADAPTERS.md)
-and [host limits](CAPABILITIES.md). Prefer official app MCP/API reuse before creation.
-Fusion already has an official MCP; remote ChatGPT needs a separately designed local
-connection to reach a user's existing desktop Fusion session. Separately authorized
-Autodesk cloud services have their own endpoints, entitlements and data boundaries.
+and [host limits](CAPABILITIES.md). Prefer host-supported app MCP/API reuse before
+building a project-specific connection, and document that integration's identity,
+permissions and data boundaries separately.
 
 ## Goal and status semantics
 

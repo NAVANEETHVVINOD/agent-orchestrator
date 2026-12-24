@@ -25,7 +25,7 @@ does not mean a host has loaded or can run those roles.
 | Product entry and task routing | `skills/global-orchestrator/SKILL.md` and its references | Select a scope-sized workflow, consult project rules, route available capabilities, coordinate evidence and guide delivery. |
 | Specialist workflows | `skills/*/SKILL.md` | Project discovery, design, knowledge, capability adoption, QA, security, evidence, docs, release and integrations. Domain-specific workflows are optional leaves. |
 | Optional roles | `assets/codex-agent-profiles/*.toml` | Example scoped role definitions for compatible Codex hosts; not automatic installation or execution. |
-| Package checks | `src/package.rs`, `plugin.json`; `BUILD-INFO.json` | Validate the portable package manifest, links and paths. `BUILD-INFO.json` is a separate release source inventory; its current record is for 0.3.0, not this 0.4.0 development tree. |
+| Package checks | `src/package.rs`, `plugin.json`; `BUILD-INFO.json` | Validate the portable package manifest, links and paths. `BUILD-INFO.json` records current source hashes and local check evidence; remote CI and host-install fields stay false until verified. |
 | Declarative workflow checks | `src/workflow.rs`, `schemas/project-workflow.schema.json`, `examples/project-workflow.json` | Validate role/profile/skill references and required gate names without discovering live host capabilities. |
 | Planning and transitions | `src/planning.rs`, `docs/examples/*.json` | Validate task records, propose a dependency/capability-bounded next wave, render a chart and return guarded candidate transitions. |
 | Route proposals | `src/routing.rs` | Evaluate supplied, bounded route scores and escalate when configured conditions are not met; it does not run a model. |
