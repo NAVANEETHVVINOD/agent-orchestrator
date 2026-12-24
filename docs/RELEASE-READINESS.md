@@ -2,6 +2,8 @@
 
 ## Goal
 
+The first public artifact is [v0.4.0 Preview 1](https://github.com/NAVANEETHVVINOD/agent-orchestrator/releases/tag/v0.4.0-preview.1), published as an experimental prerelease. Host entries marked unverified invite community testing; they are not presented as unsupported. Promotion beyond preview requires the evidence gates below.
+
 Ship a safe, understandable, project-agnostic package that people can use with Codex,
 Claude Code, Google Antigravity and T3 Code. A host is supported only when the relevant
 skill can be discovered and invoked and, where offered, its MCP or CLI workflow works
@@ -62,7 +64,7 @@ Official references checked 24 December 2026:
 | 3 | Add cross-host package adapters and compatibility matrix (issue #20) | Fresh install/activation test on each named host/version; document exact setup, host gaps and fallback paths | Open |
 | 4 | Add release security/privacy/quality gates (issue #21) | Exact-candidate dependency scan, secret/privacy scan, SBOM/license inventory, CI permissions review, test/build evidence and findings disposition | Open |
 | 5 | Prepare tagged release | Clean package archive; accurate changelog and metadata; install instructions; source/license notices; provenance evidence if supported; no local support/cache material | Blocked on 1–4 |
-| 6 | Publish | Human release decision after final review and current evidence | Not started |
+| 6 | Promote beyond preview | Human release decision after final review and current evidence | Preview published; production promotion remains blocked |
 
 The provider-neutral contract now has a versioned schema, synthetic conformance
 bundle and offline CLI record validator on PR #22. This completes the data-boundary

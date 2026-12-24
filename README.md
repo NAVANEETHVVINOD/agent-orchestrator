@@ -4,6 +4,7 @@
 
 [![CI](https://github.com/NAVANEETHVVINOD/agent-orchestrator/actions/workflows/package-ci.yml/badge.svg)](https://github.com/NAVANEETHVVINOD/agent-orchestrator/actions/workflows/package-ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Preview release](https://img.shields.io/github/v/release/NAVANEETHVVINOD/agent-orchestrator?include_prereleases&label=preview)](https://github.com/NAVANEETHVVINOD/agent-orchestrator/releases/tag/v0.4.0-preview.1)
 
 <p align="center"><img src="assets/icon.svg" alt="Pixel-art Yggdrasil tree representing routed specialist agents" width="128" height="128"></p>
 
@@ -77,6 +78,8 @@ See [the lifecycle](docs/PIPELINE.md), [agent architecture](docs/AGENT-ARCHITECT
 | Claude Code | Shared skill content with host-native setup | Real installation and workflow not yet validated |
 | Google Antigravity | Shared skill content with host-specific discovery/MCP setup | Real installation and workflow not yet validated |
 | T3 Code | Shared skills and local MCP planning tools | No distributable host adapter or real host workflow evidence yet |
+
+The first public build is an experimental [v0.4.0 Preview 1](https://github.com/NAVANEETHVVINOD/agent-orchestrator/releases/tag/v0.4.0-preview.1). Host workflow validation is incomplete; those hosts are **unverified**, and community testing is welcome. Please report the exact host/version, installation steps, observed workflow, and limitations in [GitHub Issues](https://github.com/NAVANEETHVVINOD/agent-orchestrator/issues). This preview makes no production-readiness claim.
 
 See [host capabilities and limits](docs/CAPABILITIES.md) and the [cross-host release plan](docs/RELEASE-READINESS.md). File-format compatibility alone is not proof of end-to-end support.
 
