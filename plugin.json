@@ -2,14 +2,15 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agent-orchestrator",
   "version": "0.4.0",
-  "description": "Project planning, capability research and creation, optional retrieval and evidence-based delivery.",
-  "author": {
-    "name": "NAVANEETH"
-  },
+  "description": "Project-agnostic AI agent orchestration for coding workflows: plan tasks, route specialist skills, coordinate scoped parallel work, and verify delivery with evidence-based gates.",
   "license": "Apache-2.0",
   "keywords": [
     "project planning",
     "agent orchestration",
+    "AI coding agents",
+    "multi-agent workflow",
+    "parallel agent coordination",
+    "software development workflow",
     "quality assurance",
     "security review",
     "documentation"
@@ -21,7 +22,6 @@
         "displayName": "AGENT ORCHESTRATOR",
         "shortDescription": "Plan, build, review and test",
         "longDescription": "Plan project requirements, architecture and UI/UX, coordinate scoped implementation, maintain documentation, and cycle through independent review, security, QA and fixes. Reuse task-relevant agents, skills, plugins and connected MCP tools exposed by the host. Research open-source alternatives, create missing agents/skills/MCP integrations and adopt selected reviewed capabilities within authorized scope. Optional RAG planning keeps knowledge project-isolated; optional Jev/Laya-style decision routing proposes bounded choices with uncertainty escalation. These workflows supply no hosted MCP/A2A/model service, credentials or automatic installation permissions. Actual execution and independent agents depend on the host. Required local E2E and current hosted CI remain evidence gates; model scores cannot authorize actions or certify safety.",
-        "developerName": "NAVANEETH",
         "category": "Developer Tools",
         "capabilities": [
           "Project planning",

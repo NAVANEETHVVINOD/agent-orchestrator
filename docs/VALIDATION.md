@@ -41,15 +41,32 @@ its E2E jobs exercised the optimized CLI and MCP test suites and package validat
 [PR run](https://github.com/NAVANEETHVVINOD/agent-orchestrator/actions/runs/37902677375) and
 [merge-commit run](https://github.com/NAVANEETHVVINOD/agent-orchestrator/actions/runs/37903287143).
 
-The merged Cargo.lock has 130 entries: 129 registry packages and the local workspace package.
-The current OSV exact-version batch returned 129 results with zero advisory matches. Crates.io
+The merged Cargo.lock at that time had 130 entries: 129 registry packages and the local workspace package.
+The historical OSV exact-version batch returned 129 results with zero advisory matches. Crates.io
 metadata covered all 129 registry rows: no license fields were missing and no versions were yanked.
 There are 127 expressions with permissive options and zero copyleft-only expressions. Two
 Unlicense/MIT fields use non-SPDX slash notation but upstream docs/manifests identify both licenses;
 unicode-ident requires retaining its Unicode-3.0 notice. Full details are in the [scan record](quality/dependency-scan.json)
 and [license inventory](quality/dependency-license-inventory.csv). Independent review of the current
 local stdio source found no security or reliability issue; hosted HTTP/authentication and external
-agent dispatch remain unverified.
+agent dispatch remain unverified. The 24 December 2026 release-readiness scan and dependency
+updates are recorded separately below.
+
+### 24 December 2026 release-readiness candidate
+
+The current lockfile was queried against the OSV batch API after the prior scan became stale.
+The first scan found affected exact versions of rmcp, serde_json and Tokio; the lockfile was
+updated to rmcp 3.9.0, serde_json 1.0.157 and Tokio 1.53.3, which include the advisory fixes.
+The refreshed 129-package scan found no known vulnerability advisories. It still reports the
+transitive chrono 0.4.45 unmaintained advisory (RUSTSEC-2026-0543), pulled by rmcp/schemars;
+this is an ecosystem maintenance warning, not a reported exploitable vulnerability in this
+package. Keep it as an explicit release review item. See [dependency scan](quality/dependency-scan.json).
+
+Windows Rust 1.94.1 local checks on this candidate passed formatting, Clippy, 61 debug tests,
+workflow validation, package validation, optimized build, 9 optimized CLI E2E tests and 9
+optimized MCP E2E tests. This does not establish Linux CI or install/activation in the four
+target hosts. The scan and local results apply only to the current uncommitted candidate and
+must be repeated on the final release commit.
 
 The follow-up branch adds regression tests for rolling notification expiry and four-call
 pipelining, including a compiled-server subprocess journey. All current-source Windows local gates

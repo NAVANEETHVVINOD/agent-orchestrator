@@ -1,51 +1,70 @@
 {
-  "lock_sha256": "8aa77785c3b9da21d81d401a4f2db593bb6315cf15d9df004bb4b7bc7454f9d5",
-  "scan_date": "2026-10-09",
-  "packages_checked": 129,
-  "database": "OSV batch API",
-  "query": {
-    "exact_package_version_queries": 129,
-    "results": 129,
-    "advisories_found": 0,
-    "completed_at_utc": "2026-10-09T08:27:51Z",
-    "scope": "All 129 registry package/version entries; local workspace package excluded"
-  },
-  "license_inventory": {
-    "source": "crates.io exact-version package metadata",
-    "inventory_file": "docs/quality/dependency-license-inventory.csv",
-    "locked_registry_entries": 129,
-    "unique_crates": 122,
-    "license_fields_present": 129,
-    "missing_license_fields": 0,
-    "yanked_versions": 0,
-    "expressions_with_permissive_options": 127,
-    "copyleft_only_expressions": 0,
-    "expression_counts": {
-      "MIT OR Apache-2.0": 90,
-      "Apache-2.0 OR MIT": 7,
-      "MIT": 17,
-      "Apache-2.0": 2,
-      "Unlicense OR MIT": 3,
-      "Unlicense/MIT": 2,
-      "MIT OR Apache-2.0 OR LGPL-2.1-or-later": 2,
-      "(MIT OR Apache-2.0) AND Unicode-3.0": 1,
-      "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT": 3,
-      "BSD-2-Clause OR Apache-2.0 OR MIT": 2
-    },
-    "notes": [
-      "The local agent-orchestrator 0.4.0 package is excluded from registry counts and declares Apache-2.0.",
-      "r-efi 5.3.0 and 6.0.0 offer MIT or Apache-2.0 alternatives alongside LGPL-2.1-or-later.",
-      "unicode-ident 1.0.26 declares (MIT OR Apache-2.0) AND Unicode-3.0; retain its Unicode notice.",
-      "same-file 1.0.6 and walkdir 2.5.0 use non-SPDX Unlicense/MIT metadata; upstream package docs/manifests identify both licenses."
-    ]
-  },
-  "sources": [
-    "https://google.github.io/osv.dev/post-v1-querybatch/",
-    "https://github.com/RustSec/advisory-db",
-    "https://doc.rust-lang.org/cargo/reference/registry-web-api.html",
-    "https://doc.crates.io/manifest.html",
-    "https://spdx.org/licenses/Unicode-3.0.html"
-  ],
-  "limits": "The OSV result covers known package/version advisories only. License fields are publisher metadata; compatibility must be assessed with retained third-party notices. This is not a source-code, malicious-package, legal or complete security audit.",
-  "findings": []
+    "lock_sha256":  "65027f3e78be6b540cb13202665ae680baa273cbd89d913618474f46a740c29d",
+    "scan_date":  "2026-12-24T12:23:32Z",
+    "packages_checked":  129,
+    "database":  "OSV batch API",
+    "query":  {
+                  "exact_package_version_queries":  129,
+                  "results":  129,
+                  "known_vulnerability_matches":  0,
+                  "unmaintained_or_other_matches":  1,
+                  "completed_at_utc":  "2026-12-24T12:23:32Z",
+                  "scope":  "All locked registry package/version entries; local workspace package excluded"
+              },
+    "remediations":  [
+                         {
+                             "from":  "3.5.0",
+                             "advisory_ids":  [
+                                                  "RUSTSEC-2026-0457",
+                                                  "RUSTSEC-2026-0461",
+                                                  "RUSTSEC-2026-0462"
+                                              ],
+                             "to":  "3.9.0",
+                             "package":  "rmcp"
+                         },
+                         {
+                             "from":  "1.0.151",
+                             "advisory_ids":  [
+                                                  "RUSTSEC-2026-0649",
+                                                  "RUSTSEC-2026-0650",
+                                                  "RUSTSEC-2026-0659"
+                                              ],
+                             "to":  "1.0.157",
+                             "package":  "serde_json"
+                         },
+                         {
+                             "from":  "1.53.2",
+                             "advisory_ids":  [
+                                                  "RUSTSEC-2026-0386"
+                                              ],
+                             "to":  "1.53.3",
+                             "package":  "tokio"
+                         }
+                     ],
+    "findings":  [
+                     {
+                         "note":  "Transitive through rmcp/schemars; the advisory reports unmaintained status, not a known exploitable vulnerability. Track a compatible removal/replacement decision in issue #21.",
+                         "version":  "0.4.45",
+                         "advisory":  "RUSTSEC-2026-0543",
+                         "kind":  "unmaintained",
+                         "package":  "chrono",
+                         "status":  "triaged-open"
+                     }
+                 ],
+    "license_inventory":  {
+                              "inventory_file":  "docs/quality/dependency-license-inventory.csv",
+                              "locked_registry_entries":  129,
+                              "changed_exact_versions":  [
+                                                             "rmcp 3.9.0",
+                                                             "serde_json 1.0.157",
+                                                             "tokio 1.53.3"
+                                                         ],
+                              "licenses":  "Updated versions retain the published license expressions recorded in the inventory."
+                          },
+    "sources":  [
+                    "https://google.github.io/osv.dev/post-v1-querybatch/",
+                    "https://github.com/RustSec/advisory-db",
+                    "https://doc.rust-lang.org/cargo/reference/registry-web-api.html"
+                ],
+    "limits":  "OSV exact-version results cover known advisory records only. They do not constitute source-code, malicious-package, or complete security review. The chrono advisory is an unmaintained notice and remains an open maintenance decision."
 }

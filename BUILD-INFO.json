@@ -1,12 +1,12 @@
 {
     "name":  "agent-orchestrator",
     "version":  "0.4.0",
-    "publisher":  "NAVANEETH",
     "license":  "Apache-2.0",
     "validation_date":  "2026-12-24",
     "rust_version":  "1.94.1",
-    "local_tests_passed":  60,
+    "local_tests_passed":  69,
     "local_consumer_cli_e2e":  "passed",
+    "local_consumer_mcp_e2e":  "passed",
     "independent_source_review":  "not performed for this revision",
     "host_install_verified":  false,
     "remote_ci_verified":  false,
@@ -47,26 +47,6 @@
                          {
                              "path":  "AGENTS.md",
                              "sha256":  "7edf94e8c1d5dd928da7a0c258c6e862fbcaa4a5c251023f495ae88b8ae33c56"
-                         },
-                         {
-                             "path":  "Cargo.lock",
-                             "sha256":  "8aa77785c3b9da21d81d401a4f2db593bb6315cf15d9df004bb4b7bc7454f9d5"
-                         },
-                         {
-                             "path":  "Cargo.toml",
-                             "sha256":  "1e52aa944d40c2a377ecf765c86948974d9f78daeb76004755a320c719909352"
-                         },
-                         {
-                             "path":  "LICENSE",
-                             "sha256":  "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
-                         },
-                         {
-                             "path":  "NOTICE",
-                             "sha256":  "ad592c38cbdb83602eb0ff4a6596846c0339e6e54a55774bf78053107062b71e"
-                         },
-                         {
-                             "path":  "README.md",
-                             "sha256":  "189dd9750d6e4462fcf52d4c3b709ebb0df8f67a0af2c1ef8c3e88b72ca9d719"
                          },
                          {
                              "path":  "assets/codex-agent-profiles/business_analyst.toml",
@@ -126,11 +106,23 @@
                          },
                          {
                              "path":  "assets/icon.svg",
-                             "sha256":  "ced6546bb37eb370bf53c663b2782d6ac99f563e155cc6ebc0b61840fb4af682"
+                             "sha256":  "441d235cca4fd65b4a4a8d8d5212433db64a694dd0418108547b0de9521141a5"
+                         },
+                         {
+                             "path":  "Cargo.lock",
+                             "sha256":  "65027f3e78be6b540cb13202665ae680baa273cbd89d913618474f46a740c29d"
+                         },
+                         {
+                             "path":  "Cargo.toml",
+                             "sha256":  "1f74147e8bd64584a9abf104ee69b4ff7dbc7b45818a6ef803f0450a681c093a"
+                         },
+                         {
+                             "path":  "CONTRIBUTING.md",
+                             "sha256":  "fb1007e16f501fa22937f8d7d21a38e6ca1da72315b98f31779f4f6c598e7876"
                          },
                          {
                              "path":  "docs/ADAPTER-CONTRACT.md",
-                             "sha256":  "02ef141edb75994c2b85fff52216ff8661e16baa8e41ccf74a29f4a06815f786"
+                             "sha256":  "52d85cf9d665468fefa90442f5ee72fb5bee6ab271bd75998661cf7190ca07b9"
                          },
                          {
                              "path":  "docs/AGENT-ARCHITECTURE.md",
@@ -142,7 +134,7 @@
                          },
                          {
                              "path":  "docs/CAPABILITIES.md",
-                             "sha256":  "a534291785ee211a4b9842010cc8731ccc07959055fa6e734fcce13292c70f1d"
+                             "sha256":  "095b69b91d1b1c9c22b69aa3506b94f392822ccc2be1779321006e7c49ca0e4d"
                          },
                          {
                              "path":  "docs/CAPABILITY-LIFECYCLE.md",
@@ -150,11 +142,23 @@
                          },
                          {
                              "path":  "docs/CHANGELOG.md",
-                             "sha256":  "d43a7a970c8c416955c917f56d50eae2e2a1f446741d6096f6c0ec0cff6352a7"
+                             "sha256":  "eda7ac163281d0661e91771a69b62536331a591589dbb22f8f76e828f5e97d36"
                          },
                          {
                              "path":  "docs/CONTRIBUTING.md",
                              "sha256":  "f022b86d7f5d50efc8bb86d9cfd53f45fd75b6e99b45ac8be33416ee768b2696"
+                         },
+                         {
+                             "path":  "docs/examples/plan.json",
+                             "sha256":  "154863cce266dbbea881bb30768e58b55eb7b3bc0ebc0c6886fc54d6c501ff43"
+                         },
+                         {
+                             "path":  "docs/examples/runtime.json",
+                             "sha256":  "31b94e8e3373db6b1209518b51f28a6ce47d37817d0043883f2c2feeffdb4b04"
+                         },
+                         {
+                             "path":  "docs/examples/start.json",
+                             "sha256":  "3ce55df2c531f995d11bcd91bc4bf5ead215358393779ce3f313959cdff4f9f4"
                          },
                          {
                              "path":  "docs/HOSTING.md",
@@ -170,7 +174,7 @@
                          },
                          {
                              "path":  "docs/MCP.md",
-                             "sha256":  "9b51f61b8c77fe2ff75d9dbd1ecde2ecec76a3c279a04592a2f08636db7831a7"
+                             "sha256":  "c9a89df14fa184be4ea3882d1dfb1865fa73ee744dddec381d58e06daae8e7d4"
                          },
                          {
                              "path":  "docs/MONETIZATION.md",
@@ -186,19 +190,23 @@
                          },
                          {
                              "path":  "docs/PRODUCT.md",
-                             "sha256":  "c9fb66bdc9dafe253ffd152a1e709c8b9614243fe5b6ca84a550cb45999b959e"
+                             "sha256":  "858f2597c33e43096066b4f1b0d65561c3ca2df31053e7b233b4f2cdaea85fa3"
                          },
                          {
                              "path":  "docs/PROJECT-KNOWLEDGE.md",
-                             "sha256":  "940f4996c3d1476e2479dd943570f6b7e3eeee4596e40597fb0a4cee4846c6b7"
+                             "sha256":  "3769d2b866a89cfcb57fcae2e8eab916b6150bca28912df5f4d4819688aaf689"
                          },
                          {
                              "path":  "docs/PUBLICATION.md",
-                             "sha256":  "717602e9588915ed0f80ae78ea2ed006de6de0637b7d3a4f766de253de890416"
+                             "sha256":  "d141a25eacb91e8397bdddde91cec2f032692ebf1768a45d528d2d719ace52ca"
                          },
                          {
                              "path":  "docs/README.md",
-                             "sha256":  "14e641acb61e11e4aad0cb016b69db6062c8721185717ecd1d22c292aa087b83"
+                             "sha256":  "a4c39fca94bf46e3f87f4b52f2863a1c9e217a12028106a2be328ea502000e2c"
+                         },
+                         {
+                             "path":  "docs/RELEASE-READINESS.md",
+                             "sha256":  "56a580f611c9a25a5125639d88cfbe804fa112bc9c82d7c6ee48ae1329235e6b"
                          },
                          {
                              "path":  "docs/RESEARCH.md",
@@ -206,15 +214,15 @@
                          },
                          {
                              "path":  "docs/RUST.md",
-                             "sha256":  "51531380cc24545aa79cbdeab29993b29c6849f0bc82bd1df10ae25027982c4d"
+                             "sha256":  "db5e39f08fec9cea9384318155b16fe9ed7b9b11e267affab7c68113f1af1d7d"
                          },
                          {
                              "path":  "docs/SECURITY.md",
-                             "sha256":  "e6b89bddcbca487cf1f81d7dee182aacb06267599575b3bffcb69fe9457f8357"
+                             "sha256":  "615b6e0c35d25981974ac607412ff0c554dc58cb7143ef7f59809191e5fe128b"
                          },
                          {
                              "path":  "docs/TASK-LIST.md",
-                             "sha256":  "4100deb3b0e537949ed2f7a7c1fec99cb14948c24b048fe36d69d2ce29f5e1a8"
+                             "sha256":  "4ad851278175de406ee4258fe8c62977f5339e569f60731651c83f787225c474"
                          },
                          {
                              "path":  "docs/USER-GUIDE.md",
@@ -222,35 +230,39 @@
                          },
                          {
                              "path":  "docs/VALIDATION.md",
-                             "sha256":  "b917bb2c577e6138d144196b0d5b333efab17c753feb266e98e14d8318c8068c"
+                             "sha256":  "d87b56c3d7a207049b40aa4d6ac1387f8ac00a26c7e2835b3a6f2bbed5998af7"
                          },
                          {
-                             "path":  "docs/examples/plan.json",
-                             "sha256":  "154863cce266dbbea881bb30768e58b55eb7b3bc0ebc0c6886fc54d6c501ff43"
-                         },
-                         {
-                             "path":  "docs/examples/runtime.json",
-                             "sha256":  "31b94e8e3373db6b1209518b51f28a6ce47d37817d0043883f2c2feeffdb4b04"
-                         },
-                         {
-                             "path":  "docs/examples/start.json",
-                             "sha256":  "3ce55df2c531f995d11bcd91bc4bf5ead215358393779ce3f313959cdff4f9f4"
+                             "path":  "examples/adapter-contract.json",
+                             "sha256":  "8b63e6d8099c78f700e3e98337a543509d05810ac91787af2c8c73fac235be94"
                          },
                          {
                              "path":  "examples/project-workflow.json",
                              "sha256":  "f623ed9d19e800ebd81bb8a1bff6519dea8ff23131146ecb2937fe75df1df3e5"
                          },
                          {
+                             "path":  "LICENSE",
+                             "sha256":  "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+                         },
+                         {
+                             "path":  "NOTICE",
+                             "sha256":  "ad592c38cbdb83602eb0ff4a6596846c0339e6e54a55774bf78053107062b71e"
+                         },
+                         {
                              "path":  "plugin.json",
-                             "sha256":  "0cdaf5d8cd446d747d69bbdb649a1d6fc07a6b5e11c54ec1c9860c9563e2399c"
+                             "sha256":  "d043d8d2e6682d2256471a9fd927086099d5d05e77e7a515efa75d77a262a942"
+                         },
+                         {
+                             "path":  "README.md",
+                             "sha256":  "9a3605a7eb4bc3af36be1e4cb3e5a8716fbbfa2d7cff5f9f1d772c0b0e6553a1"
+                         },
+                         {
+                             "path":  "schemas/host-adapter-contract.schema.json",
+                             "sha256":  "909a3ca07d1557e5199fd2681076c15c0daa8392b71cef4f665db501798eacee"
                          },
                          {
                              "path":  "schemas/project-workflow.schema.json",
                              "sha256":  "ce97ba32029db6b3f1c4ae0a15d02537debc7d79904581d6f82927bf755765aa"
-                         },
-                         {
-                             "path":  "skills/business-operations/SKILL.md",
-                             "sha256":  "6ed78900fa9d552a68481f82a0d131df26ef30cf5748a473a174eca051001710"
                          },
                          {
                              "path":  "skills/business-operations/agents/openai.yaml",
@@ -261,8 +273,8 @@
                              "sha256":  "8fde3360f50b63540b7cf9507159273ab62ad72ff0458650c269268433f412d6"
                          },
                          {
-                             "path":  "skills/capability-manager/SKILL.md",
-                             "sha256":  "2bc457d68f06ed922cdb5d9019bb2ab0040f624e498bb4d6cfa95c0e07542960"
+                             "path":  "skills/business-operations/SKILL.md",
+                             "sha256":  "6ed78900fa9d552a68481f82a0d131df26ef30cf5748a473a174eca051001710"
                          },
                          {
                              "path":  "skills/capability-manager/agents/openai.yaml",
@@ -273,8 +285,8 @@
                              "sha256":  "319a176ca5780462e33417ac0499ebd4d47909a886e4257153e6ac0045a0fcea"
                          },
                          {
-                             "path":  "skills/decision-routing/SKILL.md",
-                             "sha256":  "5d947b1128b6d58ae800b3cfce94a93576d1f05ace170baf598418ba03a6cdd9"
+                             "path":  "skills/capability-manager/SKILL.md",
+                             "sha256":  "2bc457d68f06ed922cdb5d9019bb2ab0040f624e498bb4d6cfa95c0e07542960"
                          },
                          {
                              "path":  "skills/decision-routing/agents/openai.yaml",
@@ -285,8 +297,8 @@
                              "sha256":  "fe2576078060ffb5fe7541518db7b49a540b9d52688b0ffb7030356ca807fa14"
                          },
                          {
-                             "path":  "skills/global-orchestrator/SKILL.md",
-                             "sha256":  "09ffca72685480d7b1d61b678f84135cce2c26f8f22e1d43b563c41ad7979b45"
+                             "path":  "skills/decision-routing/SKILL.md",
+                             "sha256":  "5d947b1128b6d58ae800b3cfce94a93576d1f05ace170baf598418ba03a6cdd9"
                          },
                          {
                              "path":  "skills/global-orchestrator/agents/openai.yaml",
@@ -325,8 +337,8 @@
                              "sha256":  "73647fdb4443e9bfcfcb5aa4387103db3682b55688dd7b45f9cbd2e2f878b055"
                          },
                          {
-                             "path":  "skills/integration-builder/SKILL.md",
-                             "sha256":  "0db260f00e3d123485930c01539a21d52a78cd4db4b5142531a3a6f6084ff683"
+                             "path":  "skills/global-orchestrator/SKILL.md",
+                             "sha256":  "09ffca72685480d7b1d61b678f84135cce2c26f8f22e1d43b563c41ad7979b45"
                          },
                          {
                              "path":  "skills/integration-builder/agents/openai.yaml",
@@ -337,48 +349,48 @@
                              "sha256":  "c5d26a4e5b5e59483670a387ce77bc870844b294d1182f4ddcb5d8d129660d28"
                          },
                          {
-                             "path":  "skills/plugin-safety-review/SKILL.md",
-                             "sha256":  "f04cb93da82216b8bd5c8f61ca7b1a66ef6d027c479311cefb5bb330f7343205"
+                             "path":  "skills/integration-builder/SKILL.md",
+                             "sha256":  "0db260f00e3d123485930c01539a21d52a78cd4db4b5142531a3a6f6084ff683"
                          },
                          {
                              "path":  "skills/plugin-safety-review/agents/openai.yaml",
                              "sha256":  "bb504d475d032028436f0bcd33302ec4a2007a4493868f9c5094ede5cfacb368"
                          },
                          {
-                             "path":  "skills/project-design/SKILL.md",
-                             "sha256":  "a968c154d52265111450629214cac4c88433c74414344ae7fa548fafe3146bcc"
+                             "path":  "skills/plugin-safety-review/SKILL.md",
+                             "sha256":  "f04cb93da82216b8bd5c8f61ca7b1a66ef6d027c479311cefb5bb330f7343205"
                          },
                          {
                              "path":  "skills/project-design/agents/openai.yaml",
                              "sha256":  "c55ac2728149af5d6efc4201c29bb7281f304c92295b83f9a4a26081a5207c84"
                          },
                          {
-                             "path":  "skills/project-discovery/SKILL.md",
-                             "sha256":  "83d56075aa231f69f88f1a8e8e337d1bd9d0e38ddf1c831e559ec9832e40cbfb"
+                             "path":  "skills/project-design/SKILL.md",
+                             "sha256":  "a968c154d52265111450629214cac4c88433c74414344ae7fa548fafe3146bcc"
                          },
                          {
                              "path":  "skills/project-discovery/agents/openai.yaml",
                              "sha256":  "7036b5aa7b7fb7a951732dd7391d5b10a7962b4c04a906dcf6d4859a85b35dd0"
                          },
                          {
-                             "path":  "skills/project-documentation/SKILL.md",
-                             "sha256":  "d5dc7d0e194114b6b2b977a3eb53a3627a8356ab42a17587df344c8e71f4dedb"
+                             "path":  "skills/project-discovery/SKILL.md",
+                             "sha256":  "83d56075aa231f69f88f1a8e8e337d1bd9d0e38ddf1c831e559ec9832e40cbfb"
                          },
                          {
                              "path":  "skills/project-documentation/agents/openai.yaml",
                              "sha256":  "5bfbbf816994045a7507e3f900d14cf1ccfce234cd782ed26d7536fff6973e3a"
                          },
                          {
-                             "path":  "skills/project-evidence-review/SKILL.md",
-                             "sha256":  "ddee3038eb8fb968f6f2ae3deea7b605c21c2103e3c9e46889b949b640d1ff97"
+                             "path":  "skills/project-documentation/SKILL.md",
+                             "sha256":  "d5dc7d0e194114b6b2b977a3eb53a3627a8356ab42a17587df344c8e71f4dedb"
                          },
                          {
                              "path":  "skills/project-evidence-review/agents/openai.yaml",
                              "sha256":  "05273d4eab8763146164c213639c136b99cbfab23e28a05cd6bd24060b985ea2"
                          },
                          {
-                             "path":  "skills/project-knowledge/SKILL.md",
-                             "sha256":  "48f86b009f396eada0156b5945530e76d8c15de4042bc7db633405d8916efdb7"
+                             "path":  "skills/project-evidence-review/SKILL.md",
+                             "sha256":  "ddee3038eb8fb968f6f2ae3deea7b605c21c2103e3c9e46889b949b640d1ff97"
                          },
                          {
                              "path":  "skills/project-knowledge/agents/openai.yaml",
@@ -389,28 +401,36 @@
                              "sha256":  "9a19bbe1a89a1e0cc81c74f590d6607362afd8d7bd768d3a0295eaa155594192"
                          },
                          {
-                             "path":  "skills/project-qa/SKILL.md",
-                             "sha256":  "e334721ffa8bd645ef36cf9a611a71a27f542b51738dab3dd94c7e8c6c7ca55e"
+                             "path":  "skills/project-knowledge/SKILL.md",
+                             "sha256":  "48f86b009f396eada0156b5945530e76d8c15de4042bc7db633405d8916efdb7"
                          },
                          {
                              "path":  "skills/project-qa/agents/openai.yaml",
                              "sha256":  "86e1aa5b3493b17acbabd18f208c58139430bd16423573d254c43b42a5487dce"
                          },
                          {
-                             "path":  "skills/project-release/SKILL.md",
-                             "sha256":  "b4fea611afede8d955a4f6864c4df89fc1d662cd9ace7b9c27bd22d734bfd892"
+                             "path":  "skills/project-qa/SKILL.md",
+                             "sha256":  "e334721ffa8bd645ef36cf9a611a71a27f542b51738dab3dd94c7e8c6c7ca55e"
                          },
                          {
                              "path":  "skills/project-release/agents/openai.yaml",
                              "sha256":  "15bf6e22c8736258c94d115446595c615326440a7514aa6067e20564b843899b"
                          },
                          {
-                             "path":  "skills/project-security/SKILL.md",
-                             "sha256":  "a0ed42ec34c0ee0bdb304cb469b5ee98ec30ea9c33da06bd51101ffa5711ed1d"
+                             "path":  "skills/project-release/SKILL.md",
+                             "sha256":  "b4fea611afede8d955a4f6864c4df89fc1d662cd9ace7b9c27bd22d734bfd892"
                          },
                          {
                              "path":  "skills/project-security/agents/openai.yaml",
                              "sha256":  "d936111f2bb7390cb47a231b30c36760dd3beb1ea54d6993f1a20575431cace2"
+                         },
+                         {
+                             "path":  "skills/project-security/SKILL.md",
+                             "sha256":  "a0ed42ec34c0ee0bdb304cb469b5ee98ec30ea9c33da06bd51101ffa5711ed1d"
+                         },
+                         {
+                             "path":  "src/adapter_contract.rs",
+                             "sha256":  "cb21081f3a6dc0dec02697ab10a3ef7ce9ba870dd09ce68f7d4d568a965f45b4"
                          },
                          {
                              "path":  "src/bin/orchestrator-mcp.rs",
@@ -422,11 +442,11 @@
                          },
                          {
                              "path":  "src/lib.rs",
-                             "sha256":  "013c1af1dbca8b410804e483aa103294df47397c649cfdc4f317044dc6bf8fe9"
+                             "sha256":  "e57002148e14ffcc7e93a08e1b0e5cb7b59291785d56c074b3ebfc2c9492661c"
                          },
                          {
                              "path":  "src/main.rs",
-                             "sha256":  "e0fb3cb6034d7bf211a8607334bbb6a1288b4cb67787ec596546035df075b830"
+                             "sha256":  "1f10f8f6179b5b9c07fa7aea3ced31aa28ec4a16070b69526b9adfb18f603a4f"
                          },
                          {
                              "path":  "src/mcp.rs",
@@ -434,7 +454,7 @@
                          },
                          {
                              "path":  "src/package.rs",
-                             "sha256":  "d4206bd6740e7e30b1e606c78b4f4f5b2a5705095e089a52346c26cc0ad6d055"
+                             "sha256":  "e888babae975bcb5d715b2aeea26e14797282bdc554d494438f7370d683e0cc9"
                          },
                          {
                              "path":  "src/planning.rs",
@@ -454,7 +474,7 @@
                          },
                          {
                              "path":  "tests/cli.rs",
-                             "sha256":  "97c0d7cc43561c0724ef733b60e31a5780319d2807953612babeba416b4906d4"
+                             "sha256":  "5533f6a6b675429a0e91b3c51f9e732aab1e8aa93d63d80832e187310dcab2c5"
                          },
                          {
                              "path":  "tests/gate.rs",
@@ -468,5 +488,8 @@
                              "path":  "tests/planning.rs",
                              "sha256":  "91b2b5969cf27d95bd23ce553465a3181c778a0ec64b44f5b33dc236d98225e5"
                          }
-                     ]
+                     ],
+    "local_adapter_contract_validation":  "passed",
+    "optimized_release_build":  "passed",
+    "host_adapter_contract_validation":  "passed"
 }

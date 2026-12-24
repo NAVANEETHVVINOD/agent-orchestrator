@@ -1,3 +1,4 @@
+pub mod adapter_contract;
 pub mod gate;
 pub mod mcp;
 pub mod package;

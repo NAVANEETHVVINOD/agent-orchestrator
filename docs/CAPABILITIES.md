@@ -11,6 +11,10 @@
 | Optional knowledge/RAG | Design or evaluate authorized retrieval and grounding | Selected corpus/provider, actual data permissions and a working retrieval environment |
 | Optional decision models | Propose bounded routes with measured scores and uncertainty fallback | Reviewed provider/model revision, authorized input data and task calibration |
 
+`validate-adapter-contract` checks the shape and cross-record consistency of a
+versioned host snapshot, model proposal, bounded assignment and worker report. It is
+an offline record validator; it does not validate live host installation or dispatch.
+
 If an independent agent/runtime is absent, use sequential planning or artifact analysis
 and state the limitation. Do not simulate independent reviewers or claim unrun tests.
 Required runtime gates stay blocked when execution is unavailable.

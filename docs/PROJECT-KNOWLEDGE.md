@@ -11,7 +11,8 @@ release notes or research snapshots.
 AGENT ORCHESTRATOR is a portable plugin and local Rust planning/validation package
 for coordinating work through the tools and agents already exposed by a host. The
 repository is Apache-2.0, uses Rust edition 2024, and declares version 0.4.0 in
-`Cargo.toml` and `plugin.json`. The public publisher is NAVANEETH.
+`Cargo.toml` and `plugin.json`. Publisher metadata is defined in the
+package manifest and must be reviewed before a public release.
 
 The plugin supplies 14 task-focused skills, a primary `global-orchestrator` entry
 skill, an icon, optional Codex role profiles, JSON workflow definitions, and local

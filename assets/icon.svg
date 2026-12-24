@@ -1,5 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Agent orchestration">
-<rect width="128" height="128" rx="28" fill="#16315B"/>
-<path d="M64 43v29M64 72H30m34 0h34M30 72v18m68-18v18" fill="none" stroke="#8CD8E8" stroke-width="7" stroke-linecap="round"/>
-<circle cx="64" cy="32" r="16" fill="#FFFFFF"/><circle cx="30" cy="97" r="13" fill="#8CD8E8"/><circle cx="98" cy="97" r="13" fill="#8CD8E8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Yggdrasil pixel tree for Agent Orchestrator" shape-rendering="crispEdges">
+  <rect width="128" height="128" rx="20" fill="#10243F"/>
+  <!-- Pixel canopy: specialized branches converge on one coordinator. -->
+  <path fill="#4BA878" d="M56 12h16v8h8v8h8v8h8v8h8v8H92v-8h-8v-8h-8v-8h-8v16h8v8h8v8H68v-8h-8v-8h-8v8h-8v8H28v-8h8v-8h8v-8h8V36h-8v8h-8v8h-8v8H20v-8h8v-8h8v-8h8v-8h8v-8h4z"/>
+  <path fill="#78C985" d="M60 20h8v8h8v8h8v8h8v8h-8v-8h-8v-8h-8v12h8v8h8v8H68v-8h-8v-8h-8v8h-8v8H32v-8h8v-8h8v-8h8V36h-8v8h-8v8h-8v-8h8v-8h8v-8h8z"/>
+  <!-- Trunk and roots. -->
+  <path fill="#D6A45F" d="M56 52h16v32h8v8h8v8h-8v-4h-8v-4h-8v8h-8v-8h-8v4h-8v4h-8v-8h8v-8h8v-8h8z"/>
+  <path fill="#F1C879" d="M60 56h8v28h-8zM60 88h8v8h-8z"/>
+  <!-- Pixel nodes mark specialist routes and review gates. -->
+  <path fill="#F1C75B" d="M60 12h8v8h-8zM20 52h8v8h-8zM100 52h8v8h-8zM28 76h8v8h-8zM92 76h8v8h-8z"/>
+  <path fill="#D9F1E4" d="M60 16h8v4h-8zM20 52h8v4h-8zM100 52h8v4h-8z"/>
 </svg>

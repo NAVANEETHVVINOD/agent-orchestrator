@@ -3,12 +3,14 @@
 The package's local executable helpers are Rust, with pinned dependency versions and
 Cargo.lock. The instruction skills require no server. Building the optional CLI needs
 Rust 1.94.1 or a compatible newer stable toolchain, and Git for project-gate.
-The unreleased 0.4.0 work adds `orchestrator-mcp`, a local stdio planning facade. Windows
-debug/release tests and independent review of the bounded transport/test correction passed.
-PR #7 and merge-commit hosted Linux/Windows checks, optimized CLI/MCP E2E and both final gates
-passed. The current OSV query found zero known advisories and license metadata was inventoried for
-all 129 registry entries. Independent review found no security or reliability issue in the current
-local stdio source. Remote ChatGPT E2E and hosted HTTP authentication remain unverified.
+The unreleased 0.4.0 work adds orchestrator-mcp, a local stdio planning facade. Windows
+debug/release tests and independent review of the bounded transport/test correction passed on
+earlier revisions. PR #7 and merge-commit hosted Linux/Windows checks, optimized CLI/MCP E2E and
+both final gates passed. A fresh 24 December OSV scan prompted updates to rmcp, serde_json and
+Tokio. The refreshed scan found no known vulnerability advisories among 129 registry packages;
+chrono 0.4.45 remains flagged as unmaintained through rmcp/schemars. The earlier transport review
+does not cover this current candidate. Host install/activation and hosted HTTP authentication
+remain unverified.
 The follow-up was merged as `e2ac715`; PR-head run 37910731823 and merge-commit run 37912634478
 passed all Linux/Windows validation, tests, optimized CLI/MCP E2E and final-gate jobs.
 It is not included in the released 0.3.0 archive.
@@ -40,6 +42,7 @@ orchestrator next-wave --input /path/to/plan.json --runtime /path/to/runtime.jso
 orchestrator render-chart --input /path/to/plan.json
 orchestrator apply-transition --input /path/to/plan.json --event /path/to/event.json
 orchestrator validate-workflow --input /path/to/project-workflow.json
+orchestrator validate-adapter-contract --input /path/to/adapter-contract.json
 ```
 
 The [planning kernel](PLANNING-KERNEL.md) validates recorded dependencies and proposes
@@ -56,6 +59,9 @@ nonstandard constants, reserved internal number tags and nesting over 64 levels.
 Workflow files share those byte/depth/key constraints. `validate-workflow` checks the
 profile/skill reference syntax, limits and required quality-gate names; it does not
 sequence stages, load host capabilities, install skills, dispatch agents or grant authority.
+`validate-adapter-contract` validates the versioned host snapshot, proposal, assignment
+and reported result relationships and scope. It does not discover host capabilities,
+dispatch workers or verify a worker's reported checks.
 The JSON Schema is an authoring aid; the Rust validator is authoritative. Use JSON for v1 so
 the CLI, MCP wire format and workflow configuration share one strict parser; YAML is
 not a supported input format.
