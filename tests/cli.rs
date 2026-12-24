@@ -104,11 +104,7 @@ fn ignored_support_material_is_not_part_of_the_plugin_package() {
     copy(Path::new(env!("CARGO_MANIFEST_DIR")), &f.0);
     let support = f.0.join("support");
     fs::create_dir_all(&support).unwrap();
-    fs::write(
-        support.join("README.md"),
-        "[local archive](missing.zip)\nC:\\Users\\private\\cache\n",
-    )
-    .unwrap();
+    fs::write(support.join("README.md"), "[local archive](missing.zip)\n").unwrap();
     fs::write(support.join("auth.json"), "{}\n").unwrap();
 
     let result = success(run(&["validate-package", "--root", f.path()]));

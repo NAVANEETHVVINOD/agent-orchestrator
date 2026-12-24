@@ -130,12 +130,15 @@ pub fn validate(input: &Path) -> Result<Value> {
                 if target.is_empty() || target.contains("://") || target.starts_with("mailto:") {
                     continue;
                 }
+                let source = path
+                    .strip_prefix(&root)
+                    .map_err(|_| "Package path escaped root")?;
                 let resolved = path
                     .parent()
                     .ok_or("Missing parent")?
                     .join(target)
                     .canonicalize()
-                    .map_err(|_| "Markdown link missing")?;
+                    .map_err(|_| format!("Markdown link missing in {}", source.display()))?;
                 require(
                     resolved.starts_with(&root) && resolved.is_file(),
                     "Markdown target escapes package",
