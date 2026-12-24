@@ -99,6 +99,27 @@ fn package_real_consumer_and_crlf_validation() {
 }
 
 #[test]
+fn package_accepts_optional_publisher_metadata() {
+    let f = Fixture::new();
+    copy(Path::new(env!("CARGO_MANIFEST_DIR")), &f.0);
+    let manifest_path = f.0.join("plugin.json");
+    let mut manifest: Value =
+        serde_json::from_str(&fs::read_to_string(&manifest_path).unwrap()).unwrap();
+    manifest.as_object_mut().unwrap().remove("author");
+    manifest["extensions"]["com.openai"]["interface"]
+        .as_object_mut()
+        .unwrap()
+        .remove("developerName");
+    fs::write(
+        &manifest_path,
+        serde_json::to_vec_pretty(&manifest).unwrap(),
+    )
+    .unwrap();
+
+    success(run(&["validate-package", "--root", f.path()]));
+}
+
+#[test]
 fn ignored_support_material_is_not_part_of_the_plugin_package() {
     let f = Fixture::new();
     copy(Path::new(env!("CARGO_MANIFEST_DIR")), &f.0);

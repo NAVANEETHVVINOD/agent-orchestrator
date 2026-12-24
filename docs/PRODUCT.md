@@ -3,7 +3,9 @@
 AGENT ORCHESTRATOR is a portable plugin for people who already have agents, skills,
 plugins or MCP tools. It guides the active host through requirements, decomposition,
 owned work, independent inspection, security, actual QA, corrections and release.
-The public publisher is NAVANEETH; license Apache-2.0; the local core uses Rust.
+The project uses Apache-2.0 and a local Rust core. Publisher and copyright metadata
+must remain accurate and comply with the license; see the privacy review in the
+[release readiness plan](RELEASE-READINESS.md).
 
 The confirmed product outcome is coordinated project work with truthful progress and
 evidence, adapting to the user's actual project and capabilities. Installing a plugin
@@ -38,12 +40,13 @@ stale revisions, malformed records, failed/skipped required checks, unresolved d
 ownership conflicts and stale downstream acceptance are rejected or held. The core
 does not execute returned IDs or translate an acceptance label into external authority.
 
-The user selected ChatGPT web plus Codex, including a Rust MCP service, with zero
-ongoing hosting budget. Publication is held until the selected product is ready.
-The provider-independent next milestone is a local stateless Rust stdio MCP facade.
-Remote hosting, data/identity boundaries, optional dashboard, durable storage, RAG
-corpus/provider, model calibration and external A2A endpoint remain unresolved.
-Research and local implementation can proceed while dependent remote work waits.
+The release goal is a portable, project-agnostic package usable across Codex, Claude
+Code, Google Antigravity and T3 Code. Shared skills and host-neutral JSON form the
+portable layer. Each host adapter documents only the integration points that host
+actually supports. The local Rust stdio MCP facade and CLI are implemented; live model
+calls, agent discovery/dispatch, durable state, remote hosting, RAG services and an
+external A2A connection are not. Publication is held until the host compatibility and
+release-security evidence in the [release plan](RELEASE-READINESS.md) is complete.
 See [agent architecture](AGENT-ARCHITECTURE.md), [MCP scope](MCP.md) and the
 [live goal-linked ledger](TASK-LIST.md).
 
@@ -54,8 +57,8 @@ standard collections and an iterative dependency pass; adding a second agent fra
 would duplicate the host and introduce new permissions. [petgraph 0.8.3](https://docs.rs/petgraph/0.8.3/petgraph/algo/fn.toposort.html)
 is an optional future graph-library candidate (release commit
 162903562ce5b00cdba390a0d9c1bb80f1c75bf5, MIT OR Apache-2.0).
-The [official Rust MCP SDK](https://github.com/modelcontextprotocol/rust-sdk/tree/0cde3c5cf3e6aff0cc852ce6045f107e95991f48)
-is pinned to rmcp 3.5.0 for the selected stateless stdio facade; registry artifact
+The [official Rust MCP SDK](https://github.com/modelcontextprotocol/rust-sdk)
+is pinned to rmcp 3.9.0 for the selected stateless stdio facade; registry artifact
 provenance and license are checked separately from repository examples. Its Windows
 debug/release subprocess consumer tests and independent review pass; hosted cross-platform
 CI is still pending. Application adapters stay project-scoped and use a host-supported

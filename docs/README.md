@@ -1,9 +1,9 @@
 # Documentation index
 
-AGENT ORCHESTRATOR is a plugin authored by NAVANEETH under Apache-2.0. The released
-0.3.0 package is skills-only. The unreleased development branch adds a local Rust stdio
-MCP facade and workflow validator not present in the 0.3.0 archive. OpenAI directory
-approval is separate.
+AGENT ORCHESTRATOR is a project-agnostic workflow package and local Rust planning
+kernel, licensed under Apache-2.0. Release status and host compatibility are tracked
+in the [open-source release plan](RELEASE-READINESS.md). Directory approval is a
+separate distribution step.
 
 For a compact map of the current product, code, boundaries and canonical references,
 start with the [project knowledge base](PROJECT-KNOWLEDGE.md).
@@ -18,6 +18,7 @@ start with the [project knowledge base](PROJECT-KNOWLEDGE.md).
 - [Live goal-linked task list](TASK-LIST.md)
 - [Host capabilities and limits](CAPABILITIES.md)
 - [Public submission](PUBLICATION.md)
+- [Open-source release readiness](RELEASE-READINESS.md)
 - [Business options and monetization limits](MONETIZATION.md)
 - [Security and data handling](SECURITY.md)
 - [Validation evidence](VALIDATION.md)

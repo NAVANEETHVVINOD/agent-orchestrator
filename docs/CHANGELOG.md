@@ -13,14 +13,17 @@ an MCP subprocess error path; the tests now serialize the process-heavy cases an
 diagnostics. PR #7 and post-merge Linux/Windows validation, test and optimized CLI/MCP E2E
 runs passed, as did both final gates ([PR run](https://github.com/NAVANEETHVVINOD/agent-orchestrator/actions/runs/37902677375),
 [merge-commit run](https://github.com/NAVANEETHVVINOD/agent-orchestrator/actions/runs/37903287143)).
-The current OSV exact-version scan found zero known advisories across 129 registry entries, and
-license metadata was inventoried for all 129 entries. Independent review found no security or
-reliability issue in the current local stdio source. ChatGPT web E2E and remote HTTP authentication
+The October OSV scan was superseded by the 24 December release-readiness scan. That scan found
+advisories in rmcp 3.5.0, serde_json 1.0.151 and Tokio 1.53.2; these were upgraded to fixed
+versions. The refreshed 129-entry query found no known vulnerability advisories and one
+transitive chrono unmaintained notice, recorded for follow-up. The earlier independent transport
+review predates this dependency/metadata revision, so a current full source/security review remains
+open. Host E2E across Codex, Claude Code, Antigravity and T3 Code, plus hosted HTTP authentication,
 remain unverified. PR #8 merged the four-request bound and rolling
 notification window as `e2ac715`; its exact PR-head run and merge-commit Linux/Windows runs passed
 all checks and final-gate ([PR run](https://github.com/NAVANEETHVVINOD/agent-orchestrator/actions/runs/37910731823),
 [merge run](https://github.com/NAVANEETHVVINOD/agent-orchestrator/actions/runs/37912634478)).
-This is not yet a release or remote ChatGPT endpoint.
+This is not yet a release or remote service.
 See [MCP scope and remaining verification](MCP.md).
 
 ## 0.3.0 — 3 October 2026

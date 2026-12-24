@@ -48,21 +48,25 @@ pub fn validate(input: &Path) -> Result<Value> {
             .is_some_and(|s| version.is_match(s)),
         "Invalid plugin version",
     )?;
-    require(
-        manifest["author"]["name"] == "NAVANEETH" && manifest["license"] == "Apache-2.0",
-        "Publisher or license mismatch",
-    )?;
+    require(manifest["license"] == "Apache-2.0", "License mismatch")?;
     let ui = &manifest["extensions"]["com.openai"]["interface"];
     for (field, limit) in [
         ("displayName", 30),
         ("shortDescription", 30),
         ("longDescription", 4000),
-        ("developerName", 80),
     ] {
         require(
             ui[field]
                 .as_str()
                 .is_some_and(|s| !s.is_empty() && s.chars().count() <= limit),
+            "Invalid interface text",
+        )?;
+    }
+    if let Some(developer_name) = ui.get("developerName") {
+        require(
+            developer_name
+                .as_str()
+                .is_some_and(|s| !s.is_empty() && s.chars().count() <= 80),
             "Invalid interface text",
         )?;
     }

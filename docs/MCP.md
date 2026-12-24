@@ -1,19 +1,22 @@
 # Rust MCP planning interface
 
 The unreleased 0.4.0 development branch adds `orchestrator-mcp`, a native Rust **local
-stdio** server using the official rmcp 3.5.0 SDK. PR #7 and merge-commit run 37903287143
+stdio** server using the official rmcp 3.9.0 SDK. PR #7 and merge-commit run 37903287143
 passed Linux/Windows validation, test and optimized CLI/MCP E2E jobs; both final-gate
 jobs passed ([PR run](https://github.com/NAVANEETHVVINOD/agent-orchestrator/actions/runs/37902677375),
 [merge-commit run](https://github.com/NAVANEETHVVINOD/agent-orchestrator/actions/runs/37903287143)).
 PR #8 head `5086812` merged as `e2ac715`; its PR-head and post-merge Linux/Windows checks,
 optimized E2E and final-gate also passed ([PR run](https://github.com/NAVANEETHVVINOD/agent-orchestrator/actions/runs/37910731823),
 [merge run](https://github.com/NAVANEETHVVINOD/agent-orchestrator/actions/runs/37912634478)).
-Independent review covered the bounded transport and subprocess-test correction. OSV's exact-version
-scan found zero advisories across 129 registry entries; the 129-row license inventory found no missing
-fields or yanked versions. Independent review found no security or reliability issue in the local
-stdio scope. ChatGPT web E2E, hosted HTTP authentication and external agent dispatch remain outside
-this scope. See [independent review evidence](quality/mcp-transport-review.md).
-This is distinct from the released 0.3.0 skills package. It is not a hosted ChatGPT endpoint or an application-control server.
+Independent review covered the bounded transport and subprocess-test correction on an earlier
+revision. The 24 December 2026 dependency scan upgraded rmcp, serde_json and Tokio to versions
+that include fixes for the advisories found in the stale lock. The refreshed OSV scan found no
+known vulnerability advisory among 129 registry entries; chrono 0.4.45 remains flagged as
+unmaintained through rmcp/schemars. The prior local stdio review does not replace a current full
+source/security review. Host installation, agent dispatch and hosted HTTP authentication remain
+unverified. See [dependency scan](quality/dependency-scan.json) and
+[earlier transport review](quality/mcp-transport-review.md).
+This is distinct from the released 0.3.0 skills package and is not an application-control server.
 
 ## Tool contract
 
@@ -69,11 +72,11 @@ journey. The tests now label each invalid probe, and CI serializes this subproce
 suite to reduce runner contention without changing assertions. The PR-head and merge-commit
 runs passed the Linux/Windows checks and final gate; see the links above. Local serial
 Windows debug and release suites passed on merged commit 8e2ddc1 and on the follow-up worktree.
-The current lock's advisory and license results are
-recorded in docs/quality/dependency-scan.json and docs/quality/dependency-license-inventory.csv.
-Independent review of the current local stdio source found no security or reliability finding.
-PR #8's exact-head hosted CI and post-merge run both passed; the PR #7 results above cover the
-earlier source revision only.
+The current lock's advisory and license results are recorded in
+docs/quality/dependency-scan.json and docs/quality/dependency-license-inventory.csv. PR #8's
+exact-head hosted CI and post-merge run both passed; the PR #7 results above cover the earlier
+source revision only. Current Windows local checks and dependency-updated release E2E pass,
+but this uncommitted candidate has no current hosted CI result.
 Local process permissions still belong to the host. No HTTP/OAuth guarantees
 are claimed for this stdio interface.
 
@@ -101,16 +104,17 @@ and the subprocess-test correction passed before the feature push. For the follo
 fmt, Clippy, all 59 debug tests, optimized build, release CLI/MCP E2E and package validation
 also passed; independent review found no local stdio security or reliability issue. The exact PR #7 head and
 post-merge runs passed hosted Linux/Windows validation, tests and optimized CLI/MCP E2E,
-with both final-gate jobs successful. The current OSV query found zero known advisories and
-license metadata was inventoried for all 129 registry entries. These checks do not constitute a
-full security certification. Hosted HTTP/authentication and external agent dispatch remain unreviewed.
+with both final-gate jobs successful. Those runs and the October dependency scan describe earlier
+revisions. The 24 December scan and dependency fixes are documented above and in
+docs/quality/dependency-scan.json. These checks do not constitute a full security certification.
+Hosted HTTP/authentication and external agent dispatch remain unreviewed.
 
-For ChatGPT web, select real zero-cost hosting and an explicit data/identity boundary,
-then implement and review HTTPS Streamable HTTP, host/origin enforcement, bounded
-resources, logging/privacy and any chosen authentication. A locally tested stdio server
-cannot satisfy remote host E2E. No remote endpoint, account, deployment or directory
-submission exists yet; publication is held until the selected product is ready.
+Hosted MCP is optional for this project-agnostic release. The default local stdio/CLI
+path needs no service or account. Add a hosted transport only after a real user need,
+identity/data boundary, budget, authentication design and production E2E are accepted.
+No remote endpoint, account, deployment or directory submission exists. Publication
+is held until host compatibility and release gates are complete.
 
-Pinned SDK source: [rmcp-v3.5.0, commit 0cde3c5](https://github.com/modelcontextprotocol/rust-sdk/tree/0cde3c5cf3e6aff0cc852ce6045f107e95991f48).
+Pinned SDK source: [rmcp-v3.9.0, commit 5596a8a](https://github.com/modelcontextprotocol/rust-sdk/tree/5596a8a0bba2a1ec5519cc855cdadf23e4dcecdc).
 Published dependency artifacts and licenses are verified separately from repository
 examples; Cargo.lock pins the resolved dependency checksums.

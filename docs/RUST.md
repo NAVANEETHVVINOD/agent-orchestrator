@@ -3,12 +3,14 @@
 The package's local executable helpers are Rust, with pinned dependency versions and
 Cargo.lock. The instruction skills require no server. Building the optional CLI needs
 Rust 1.94.1 or a compatible newer stable toolchain, and Git for project-gate.
-The unreleased 0.4.0 work adds `orchestrator-mcp`, a local stdio planning facade. Windows
-debug/release tests and independent review of the bounded transport/test correction passed.
-PR #7 and merge-commit hosted Linux/Windows checks, optimized CLI/MCP E2E and both final gates
-passed. The current OSV query found zero known advisories and license metadata was inventoried for
-all 129 registry entries. Independent review found no security or reliability issue in the current
-local stdio source. Remote ChatGPT E2E and hosted HTTP authentication remain unverified.
+The unreleased 0.4.0 work adds orchestrator-mcp, a local stdio planning facade. Windows
+debug/release tests and independent review of the bounded transport/test correction passed on
+earlier revisions. PR #7 and merge-commit hosted Linux/Windows checks, optimized CLI/MCP E2E and
+both final gates passed. A fresh 24 December OSV scan prompted updates to rmcp, serde_json and
+Tokio. The refreshed scan found no known vulnerability advisories among 129 registry packages;
+chrono 0.4.45 remains flagged as unmaintained through rmcp/schemars. The earlier transport review
+does not cover this current candidate. Host install/activation and hosted HTTP authentication
+remain unverified.
 The follow-up was merged as `e2ac715`; PR-head run 37910731823 and merge-commit run 37912634478
 passed all Linux/Windows validation, tests, optimized CLI/MCP E2E and final-gate jobs.
 It is not included in the released 0.3.0 archive.
