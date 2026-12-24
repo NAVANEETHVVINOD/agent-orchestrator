@@ -94,7 +94,7 @@ six tools and completes validate → wave → chart → work → review → corr
 review → accepted. Negative tests cover malformed/duplicate/oversized records and
 frames, exact-score rejection, wrong arguments/tools, stale/self-review acceptance,
 EOF, timeout and stdout discipline. Plans/check claims are synthetic fixtures; these
-tests do not prove Fusion, real reviewers or an external agent ran.
+tests do not prove an external application, reviewer or agent ran.
 
 For PR #7, local fmt/clippy/full tests/release E2E and independent review of MCP resource bounds
 and the subprocess-test correction passed before the feature push. For the follow-up worktree,

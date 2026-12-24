@@ -36,8 +36,8 @@ Added capability-manager, project-knowledge and decision-routing skills; optiona
 read-only capability_researcher profile; project-scoped acquisition/creation lifecycle;
 RAG design/evaluation and Jev/Laya primary-source research; a local bounded-route
 record checker with uncertainty escalation. Fourteen skills and fourteen optional roles. Migrates local helpers to Rust; adds
-source-grounded business workflows and application CLI/MCP adapter creation. Includes
-CO_OP adaptation analysis and real consumer CLI tests.
+source-grounded domain workflows and application CLI/MCP adapter creation, plus real
+consumer CLI tests.
 No third-party installation, indexing, model inference or new remote service included.
 
 ## 0.1.0 — 2 October 2026

@@ -16,7 +16,7 @@ post-merge run [37912634478](https://github.com/NAVANEETHVVINOD/agent-orchestrat
 passed all Linux/Windows validation, test, E2E and final-gate jobs.
 
 The review was static and limited to the local stdio MCP service and its tests. Hosted HTTP
-authentication, ChatGPT web E2E, live Fusion integration, external agent dispatch and the truth
-of caller-supplied evidence remain outside its scope. The dependency advisory/license inventory
+authentication, ChatGPT web E2E, live application integration, external agent dispatch and the
+truth of caller-supplied evidence remain outside its scope. The dependency advisory/license inventory
 is documented separately in `docs/quality/dependency-scan.json`; neither review certifies the
 product free of all vulnerabilities or supplies legal advice.
