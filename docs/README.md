@@ -30,6 +30,8 @@ start with the [project knowledge base](PROJECT-KNOWLEDGE.md).
 - [Rust MCP development interface](MCP.md)
 - [Declarative JSON workflow schema](../schemas/project-workflow.schema.json)
 - [Example workflow mapping](../examples/project-workflow.json)
+- [Host adapter contract schema](../schemas/host-adapter-contract.schema.json)
+- [Host adapter conformance bundle](../examples/adapter-contract.json)
 - [Zero-cost remote hosting assessment](HOSTING.md)
 - [Application adapters](APPLICATION-ADAPTERS.md)
 - [Business operations](../skills/business-operations/SKILL.md)

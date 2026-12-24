@@ -1,5 +1,5 @@
 use agent_orchestrator::{
-    Result, gate, package, planning, read_bounded, routing, strict_json, workflow,
+    Result, adapter_contract, gate, package, planning, read_bounded, routing, strict_json, workflow,
 };
 use serde_json::{Value, json};
 use std::{collections::HashMap, path::Path};
@@ -25,6 +25,7 @@ fn run() -> Result<Output> {
             "project-gate" => ["--project-root", "--report", "--stage", "--snapshot"].as_slice(),
             "validate-plan" | "render-chart" => ["--input"].as_slice(),
             "validate-workflow" => ["--input"].as_slice(),
+            "validate-adapter-contract" => ["--input"].as_slice(),
             "next-wave" => ["--input", "--runtime"].as_slice(),
             "apply-transition" => ["--input", "--event"].as_slice(),
             _ => return Err("Unknown command".into()),
@@ -50,6 +51,9 @@ fn run() -> Result<Output> {
         "route-proposal" => routing::evaluate(&record(needed("--input")?)?).map(Output::Json),
         "validate-plan" => planning::validate(&record(needed("--input")?)?).map(Output::Json),
         "validate-workflow" => workflow::validate(&record(needed("--input")?)?).map(Output::Json),
+        "validate-adapter-contract" => {
+            adapter_contract::validate(&record(needed("--input")?)?).map(Output::Json)
+        }
         "next-wave" => {
             planning::next_wave(&record(needed("--input")?)?, &record(needed("--runtime")?)?)
                 .map(Output::Json)

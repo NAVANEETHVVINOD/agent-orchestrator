@@ -4,7 +4,7 @@
     "license":  "Apache-2.0",
     "validation_date":  "2026-12-24",
     "rust_version":  "1.94.1",
-    "local_tests_passed":  61,
+    "local_tests_passed":  69,
     "local_consumer_cli_e2e":  "passed",
     "local_consumer_mcp_e2e":  "passed",
     "independent_source_review":  "not performed for this revision",
@@ -106,7 +106,7 @@
                          },
                          {
                              "path":  "assets/icon.svg",
-                             "sha256":  "ced6546bb37eb370bf53c663b2782d6ac99f563e155cc6ebc0b61840fb4af682"
+                             "sha256":  "441d235cca4fd65b4a4a8d8d5212433db64a694dd0418108547b0de9521141a5"
                          },
                          {
                              "path":  "Cargo.lock",
@@ -117,8 +117,12 @@
                              "sha256":  "1f74147e8bd64584a9abf104ee69b4ff7dbc7b45818a6ef803f0450a681c093a"
                          },
                          {
+                             "path":  "CONTRIBUTING.md",
+                             "sha256":  "fb1007e16f501fa22937f8d7d21a38e6ca1da72315b98f31779f4f6c598e7876"
+                         },
+                         {
                              "path":  "docs/ADAPTER-CONTRACT.md",
-                             "sha256":  "02ef141edb75994c2b85fff52216ff8661e16baa8e41ccf74a29f4a06815f786"
+                             "sha256":  "52d85cf9d665468fefa90442f5ee72fb5bee6ab271bd75998661cf7190ca07b9"
                          },
                          {
                              "path":  "docs/AGENT-ARCHITECTURE.md",
@@ -130,7 +134,7 @@
                          },
                          {
                              "path":  "docs/CAPABILITIES.md",
-                             "sha256":  "a534291785ee211a4b9842010cc8731ccc07959055fa6e734fcce13292c70f1d"
+                             "sha256":  "095b69b91d1b1c9c22b69aa3506b94f392822ccc2be1779321006e7c49ca0e4d"
                          },
                          {
                              "path":  "docs/CAPABILITY-LIFECYCLE.md",
@@ -198,11 +202,11 @@
                          },
                          {
                              "path":  "docs/README.md",
-                             "sha256":  "811c660671e3ee24109dc31cf997343e8f24fd63cb4e3e5eeb62dc379a249a30"
+                             "sha256":  "a4c39fca94bf46e3f87f4b52f2863a1c9e217a12028106a2be328ea502000e2c"
                          },
                          {
                              "path":  "docs/RELEASE-READINESS.md",
-                             "sha256":  "fece66658f0d04adf1aea7d8f9b8a51c4df7e46288ddac45c9aaea32248c8380"
+                             "sha256":  "56a580f611c9a25a5125639d88cfbe804fa112bc9c82d7c6ee48ae1329235e6b"
                          },
                          {
                              "path":  "docs/RESEARCH.md",
@@ -210,15 +214,15 @@
                          },
                          {
                              "path":  "docs/RUST.md",
-                             "sha256":  "eb8127492ec634da92485f2dcedbfeaeda49ca82373b88b56f3b753f49df9ec0"
+                             "sha256":  "db5e39f08fec9cea9384318155b16fe9ed7b9b11e267affab7c68113f1af1d7d"
                          },
                          {
                              "path":  "docs/SECURITY.md",
-                             "sha256":  "e6b89bddcbca487cf1f81d7dee182aacb06267599575b3bffcb69fe9457f8357"
+                             "sha256":  "615b6e0c35d25981974ac607412ff0c554dc58cb7143ef7f59809191e5fe128b"
                          },
                          {
                              "path":  "docs/TASK-LIST.md",
-                             "sha256":  "d3364e167d1d6320f7ca6085d73eb30cad95edaedc17db1f654aac7a1cce5d58"
+                             "sha256":  "4ad851278175de406ee4258fe8c62977f5339e569f60731651c83f787225c474"
                          },
                          {
                              "path":  "docs/USER-GUIDE.md",
@@ -227,6 +231,10 @@
                          {
                              "path":  "docs/VALIDATION.md",
                              "sha256":  "d87b56c3d7a207049b40aa4d6ac1387f8ac00a26c7e2835b3a6f2bbed5998af7"
+                         },
+                         {
+                             "path":  "examples/adapter-contract.json",
+                             "sha256":  "8b63e6d8099c78f700e3e98337a543509d05810ac91787af2c8c73fac235be94"
                          },
                          {
                              "path":  "examples/project-workflow.json",
@@ -242,11 +250,15 @@
                          },
                          {
                              "path":  "plugin.json",
-                             "sha256":  "81a8e3f58820c2e0061d7f35d00a1ea27e5bfebdd1ca013f7e6292f809b81288"
+                             "sha256":  "d043d8d2e6682d2256471a9fd927086099d5d05e77e7a515efa75d77a262a942"
                          },
                          {
                              "path":  "README.md",
-                             "sha256":  "189dd9750d6e4462fcf52d4c3b709ebb0df8f67a0af2c1ef8c3e88b72ca9d719"
+                             "sha256":  "9a3605a7eb4bc3af36be1e4cb3e5a8716fbbfa2d7cff5f9f1d772c0b0e6553a1"
+                         },
+                         {
+                             "path":  "schemas/host-adapter-contract.schema.json",
+                             "sha256":  "909a3ca07d1557e5199fd2681076c15c0daa8392b71cef4f665db501798eacee"
                          },
                          {
                              "path":  "schemas/project-workflow.schema.json",
@@ -417,6 +429,10 @@
                              "sha256":  "a0ed42ec34c0ee0bdb304cb469b5ee98ec30ea9c33da06bd51101ffa5711ed1d"
                          },
                          {
+                             "path":  "src/adapter_contract.rs",
+                             "sha256":  "cb21081f3a6dc0dec02697ab10a3ef7ce9ba870dd09ce68f7d4d568a965f45b4"
+                         },
+                         {
                              "path":  "src/bin/orchestrator-mcp.rs",
                              "sha256":  "a36310edd87a3169b3a93ec22b7cc20194bcac0cd2a7855cd137340d5d5bd22c"
                          },
@@ -426,11 +442,11 @@
                          },
                          {
                              "path":  "src/lib.rs",
-                             "sha256":  "013c1af1dbca8b410804e483aa103294df47397c649cfdc4f317044dc6bf8fe9"
+                             "sha256":  "e57002148e14ffcc7e93a08e1b0e5cb7b59291785d56c074b3ebfc2c9492661c"
                          },
                          {
                              "path":  "src/main.rs",
-                             "sha256":  "e0fb3cb6034d7bf211a8607334bbb6a1288b4cb67787ec596546035df075b830"
+                             "sha256":  "1f10f8f6179b5b9c07fa7aea3ced31aa28ec4a16070b69526b9adfb18f603a4f"
                          },
                          {
                              "path":  "src/mcp.rs",
@@ -438,7 +454,7 @@
                          },
                          {
                              "path":  "src/package.rs",
-                             "sha256":  "e2517f28433a8010cef8ff4211bb3188f953f4a9485142eb07b3efef40a30d8f"
+                             "sha256":  "e888babae975bcb5d715b2aeea26e14797282bdc554d494438f7370d683e0cc9"
                          },
                          {
                              "path":  "src/planning.rs",
@@ -458,7 +474,7 @@
                          },
                          {
                              "path":  "tests/cli.rs",
-                             "sha256":  "d0b407de910ba1881677ae4393166b328f280f9e4628100fc08317a1ea958506"
+                             "sha256":  "5533f6a6b675429a0e91b3c51f9e732aab1e8aa93d63d80832e187310dcab2c5"
                          },
                          {
                              "path":  "tests/gate.rs",
@@ -472,5 +488,8 @@
                              "path":  "tests/planning.rs",
                              "sha256":  "91b2b5969cf27d95bd23ce553465a3181c778a0ec64b44f5b33dc236d98225e5"
                          }
-                     ]
+                     ],
+    "local_adapter_contract_validation":  "passed",
+    "optimized_release_build":  "passed",
+    "host_adapter_contract_validation":  "passed"
 }

@@ -1,0 +1,77 @@
+{
+  "format_version": 1,
+  "host_snapshot": {
+    "host_id": "synthetic.codex-like-host",
+    "adapter_version": "1.0.0",
+    "actor": { "session_id": "session-example", "authenticated": true },
+    "source_revision": "abc123example",
+    "filesystem_case": "sensitive",
+    "observed_at": "2026-12-24T09:00:00Z",
+    "expires_at": "2026-12-24T09:05:00Z",
+    "capabilities": [
+      {
+        "id": "worker-reviewer",
+        "kind": "agent",
+        "availability": "available",
+        "user_grant": "granted",
+        "data_classification": "internal",
+        "scope": { "read_paths": ["src/"], "write_paths": [] },
+        "operations": ["read-project"]
+      },
+      {
+        "id": "worker-implementer",
+        "kind": "agent",
+        "availability": "available",
+        "user_grant": "granted",
+        "data_classification": "internal",
+        "scope": { "read_paths": ["src/"], "write_paths": ["src/example.rs"] },
+        "operations": ["read-project", "write-assigned-files"]
+      }
+    ]
+  },
+  "proposal": {
+    "proposal_id": "proposal-example",
+    "source_revision": "abc123example",
+    "tasks": [
+      {
+        "id": "implement-example",
+        "title": "Implement the example change",
+        "depends_on": [],
+        "candidate_capability_ids": ["worker-implementer"],
+        "scope": { "read_paths": ["src/"], "write_paths": ["src/example.rs"] },
+        "acceptance_checks": ["Expected behavior is covered by a test"]
+      },
+      {
+        "id": "review-example",
+        "title": "Review implementation independently",
+        "depends_on": ["implement-example"],
+        "candidate_capability_ids": ["worker-reviewer"],
+        "scope": { "read_paths": ["src/example.rs"], "write_paths": [] },
+        "acceptance_checks": ["Return concrete findings or state none found"]
+      }
+    ]
+  },
+  "assignment": {
+    "assignment_id": "assignment-example",
+    "task_id": "implement-example",
+    "host_id": "synthetic.codex-like-host",
+    "actor_session_id": "session-example",
+    "source_revision": "abc123example",
+    "capability_ids": ["worker-implementer"],
+    "scope": { "read_paths": ["src/"], "write_paths": ["src/example.rs"] },
+    "allowed_operations": ["read-project", "write-assigned-files"],
+    "acceptance_checks": ["Expected behavior is covered by a test"],
+    "expires_at": "2026-12-24T09:04:00Z"
+  },
+  "worker_result": {
+    "assignment_id": "assignment-example",
+    "worker_session_id": "worker-session-example",
+    "source_revision": "abc123example",
+    "artifacts": ["src/example.rs"],
+    "checks": [
+      { "name": "cargo test --lib", "reported_outcome": "passed", "source_revision": "def456example" }
+    ],
+    "findings": [],
+    "uncertainty": ["The coordinator must rerun this check on the integrated current source"]
+  }
+}

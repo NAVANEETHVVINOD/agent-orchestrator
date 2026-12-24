@@ -42,6 +42,7 @@ orchestrator next-wave --input /path/to/plan.json --runtime /path/to/runtime.jso
 orchestrator render-chart --input /path/to/plan.json
 orchestrator apply-transition --input /path/to/plan.json --event /path/to/event.json
 orchestrator validate-workflow --input /path/to/project-workflow.json
+orchestrator validate-adapter-contract --input /path/to/adapter-contract.json
 ```
 
 The [planning kernel](PLANNING-KERNEL.md) validates recorded dependencies and proposes
@@ -58,6 +59,9 @@ nonstandard constants, reserved internal number tags and nesting over 64 levels.
 Workflow files share those byte/depth/key constraints. `validate-workflow` checks the
 profile/skill reference syntax, limits and required quality-gate names; it does not
 sequence stages, load host capabilities, install skills, dispatch agents or grant authority.
+`validate-adapter-contract` validates the versioned host snapshot, proposal, assignment
+and reported result relationships and scope. It does not discover host capabilities,
+dispatch workers or verify a worker's reported checks.
 The JSON Schema is an authoring aid; the Rust validator is authoritative. Use JSON for v1 so
 the CLI, MCP wire format and workflow configuration share one strict parser; YAML is
 not a supported input format.

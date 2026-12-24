@@ -422,3 +422,29 @@ fn planning_cli_blocks_bad_graph_runtime_and_bounded_json() {
     fs::write(&input, vec![b' '; 1024 * 1024 + 1]).unwrap();
     blocked(run(&["validate-plan", "--input", input.to_str().unwrap()]));
 }
+
+#[test]
+fn adapter_contract_cli_checks_identity_freshness_scope_and_report_boundaries() {
+    let f = Fixture::new();
+    let input = f.0.join("adapter.json");
+    let mut bundle: Value =
+        serde_json::from_str(include_str!("../examples/adapter-contract.json")).unwrap();
+    fs::write(&input, bundle.to_string()).unwrap();
+    let accepted = success(run(&[
+        "validate-adapter-contract",
+        "--input",
+        input.to_str().unwrap(),
+    ]));
+    assert_eq!(accepted["record_validation"], "passed");
+    assert_eq!(accepted["execution_performed"], false);
+    assert_eq!(accepted["external_action_authorized"], false);
+    assert_eq!(accepted["reported_evidence_verified"], false);
+
+    bundle["assignment"]["scope"]["write_paths"] = json!(["src/private.rs"]);
+    fs::write(&input, bundle.to_string()).unwrap();
+    blocked(run(&[
+        "validate-adapter-contract",
+        "--input",
+        input.to_str().unwrap(),
+    ]));
+}

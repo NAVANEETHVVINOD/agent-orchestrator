@@ -32,10 +32,10 @@ belong to the host and coordinator. No remote endpoint is required for local use
 
 | Host | Reusable layer | Host-specific layer to validate | Current release status |
 | --- | --- | --- | --- |
-| Codex | Agent Skills format, examples and Rust CLI/MCP | Plugin installation, MCP registration, profiles and actual task routing | Package/plugin metadata exists; fresh-install and representative host E2E still need evidence |
-| Claude Code | Shared skill content | Skills packaging, optional native agents and MCP configuration; no need to copy Codex profile TOML | Not validated in a real Claude Code installation |
+| Codex | Agent Skills format, examples and Rust CLI/MCP | Plugin installation, MCP registration, profiles and actual task routing | A real repository task was run in this active T3 Code session using its Codex-backed agent and the shared router skill; separate Codex app plugin discovery/install still needs evidence |
+| Claude Code | Shared skill content | Skills packaging, optional native agents and MCP configuration; no need to copy Codex profile TOML | No user Claude Code environment is available for validation |
 | Google Antigravity | Shared skill format | A packaging/discovery adapter for this repository's skill locations, plus MCP configuration, agent handoff and permissions in the selected app/CLI/IDE | Antigravity documents skill discovery; this package's install/workflow is not yet validated |
-| T3 Code | Shared project skills/docs and local MCP protocol | Actual skill discovery, tool registration, agent capability reporting and permission behavior | Not validated as a distributable integration; treat as an adapter target, not an assumed plugin API |
+| T3 Code | Shared project skills/docs and local MCP protocol | Actual skill discovery, tool registration, agent capability reporting and permission behavior | The active T3 Code session completed this repository task; package-specific skill/MCP discovery and separate-host dispatch are still unverified |
 
 All adapters map to the same contract: project context; current host/version; live
 capabilities; user-granted permissions; source revision; task proposal; bounded worker
@@ -58,11 +58,17 @@ Official references checked 24 December 2026:
 | Phase | Task | Acceptance evidence | State |
 | --- | --- | --- | --- |
 | 1 | Scrub personal/local-only data while preserving license obligations | Tracked-file, archive, GitHub metadata and history review; no private paths, credentials, personal records or unrelated project references in release artifacts | Current docs, plugin/build publisher fields scrubbed; Apache NOTICE and repository URL retained; published history remains unchanged by recommendation |
-| 2 | Finish provider-neutral adapter contract (issue #17) | Versioned example schemas, safe conformance fixtures, host/permission distinction, stale revision handling and bounded dispatch/evidence contract | Open |
+| 2 | Finish provider-neutral adapter contract (issue #17) | Versioned example schemas, safe conformance fixtures, host/permission distinction, stale revision handling and bounded dispatch/evidence contract | Implemented on this PR; requires review and merge before issue closure |
 | 3 | Add cross-host package adapters and compatibility matrix (issue #20) | Fresh install/activation test on each named host/version; document exact setup, host gaps and fallback paths | Open |
 | 4 | Add release security/privacy/quality gates (issue #21) | Exact-candidate dependency scan, secret/privacy scan, SBOM/license inventory, CI permissions review, test/build evidence and findings disposition | Open |
 | 5 | Prepare tagged release | Clean package archive; accurate changelog and metadata; install instructions; source/license notices; provenance evidence if supported; no local support/cache material | Blocked on 1–4 |
 | 6 | Publish | Human release decision after final review and current evidence | Not started |
+
+The provider-neutral contract now has a versioned schema, synthetic conformance
+bundle and offline CLI record validator on PR #22. This completes the data-boundary
+specification only; it does not implement adapters or dispatch inside any host. Mark
+the acceptance complete after current CI and review pass, then track each host's real
+installation and workflow evidence separately under phase 3.
 
 ## Security and quality gates
 

@@ -49,6 +49,16 @@ autonomous scheduling is implied.
 
 **Status:** complete. README describes real host limits, links all four requested workflow references, and lists host status and validation commands. The SVG is a native pixel-art Yggdrasil tree. Contributor and security policy entry points were added. GitHub repository About description/topics still need a repository-settings write capability.
 
+### T24 — Specify and validate the provider-neutral host adapter contract
+
+**Status:** implemented on PR #22. Added a versioned JSON Schema and synthetic
+conformance bundle for capability snapshots, proposals, bounded assignments and
+worker results. Added a Rust CLI validator with checks for actor consistency, freshness
+ordering, revision consistency, dependency cycles, capability grants, operation/path
+scope and result artifact containment. The validator always reports that execution,
+external authority and evidence verification were not performed. Actual host adapters
+remain separately unimplemented; current local and hosted checks are still required.
+
 Actual native agents remain responsible for authorized execution. MCP connects tools;
 A2A connects an explicitly selected external service. Neither protocol supplies a
 review pass, user authority, provider account or live connection by itself.

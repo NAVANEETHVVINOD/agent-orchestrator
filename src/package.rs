@@ -1,4 +1,4 @@
-use crate::{Result, read_bounded, strict_json};
+use crate::{Result, adapter_contract, read_bounded, strict_json};
 use regex::Regex;
 use serde_json::{Value, json};
 use std::{collections::HashSet, path::Path};
@@ -221,7 +221,21 @@ pub fn validate(input: &Path) -> Result<Value> {
             "Marketplace source outside package",
         )?;
     }
+    let contract_schema = strict_json::parse(&read_bounded(
+        &root.join("schemas/host-adapter-contract.schema.json"),
+        1024 * 1024,
+    )?)?;
+    require(
+        contract_schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"
+            && contract_schema["$defs"].is_object(),
+        "Host adapter schema is invalid",
+    )?;
+    let contract = strict_json::parse(&read_bounded(
+        &root.join("examples/adapter-contract.json"),
+        1024 * 1024,
+    )?)?;
+    adapter_contract::validate(&contract)?;
     Ok(
-        json!({"manifest_and_paths":"passed", "skills":skills.len(),"native_profiles":profiles.len(),"no_mcp_or_hooks":true,"private_home_paths_absent":true,"official_schema_validation":false}),
+        json!({"manifest_and_paths":"passed", "skills":skills.len(),"native_profiles":profiles.len(),"no_mcp_or_hooks":true,"private_home_paths_absent":true,"host_adapter_contract":"passed","official_schema_validation":false}),
     )
 }

@@ -57,6 +57,7 @@ cargo fmt --check
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --lib --tests
 cargo run --locked -- validate-workflow --input examples/project-workflow.json
+cargo run --locked -- validate-adapter-contract --input examples/adapter-contract.json
 cargo run --locked -- validate-package --root .
 ```
 
