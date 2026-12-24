@@ -39,6 +39,13 @@ belong to the host and coordinator. No remote endpoint is required for local use
 | Google Antigravity | Shared skill format | A packaging/discovery adapter for this repository's skill locations, plus MCP configuration, agent handoff and permissions in the selected app/CLI/IDE | Antigravity documents skill discovery; this package's install/workflow is not yet validated |
 | T3 Code | Shared project skills/docs and local MCP protocol | Actual skill discovery, tool registration, agent capability reporting and permission behavior | The active T3 Code session completed this repository task; package-specific skill/MCP discovery and separate-host dispatch are still unverified |
 
+Host validation update, 25 December 2026: this active T3 Code session, running a
+Codex-backed agent, loaded and used the shared router while editing, testing and
+maintaining this repository. This is observed in-session use, not a fresh standalone
+Codex app installation/discovery test. Antigravity was not testable here because no
+Antigravity UI automation or connected host session is exposed. No host is labeled
+unsupported; community reports are welcome, and these gaps remain open in issue #20.
+
 All adapters map to the same contract: project context; current host/version; live
 capabilities; user-granted permissions; source revision; task proposal; bounded worker
 assignment; worker evidence; and host-verified checks. Without subagents, MCP or shell,
@@ -111,6 +118,18 @@ and copyright owner fields are intentional public release metadata and must be
 accurate; they are not safely guessed or silently rewritten during a privacy scrub.
 Package author/developer fields and contributor history should be reviewed with the
 release owner before publication.
+
+## Repository discovery work
+
+GitHub's repository search can match the repository name, description, topics and
+README text. The About description and ten focused topics are set on the repository.
+The README includes the project's purpose, use cases, install entry point, host status,
+preview link and roadmap. These improve relevance and clarity but do not guarantee
+search ranking or views. Remaining low-risk actions: add an original social-preview
+image, pin the repository on the maintainer profile, invite community host reports
+through issues/discussions, and review topic/search analytics after a meaningful
+observation period. Avoid unrelated trending keywords or unsupported compatibility
+claims.
 
 ## Tracked tasks
 
