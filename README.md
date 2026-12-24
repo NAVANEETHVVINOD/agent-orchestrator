@@ -1,15 +1,15 @@
 # AGENT ORCHESTRATOR
 
-**A project-agnostic AI agent orchestration workflow for Codex, Claude Code, Google Antigravity and T3 Code.** Plan work, route it to focused specialist skills and available agents, coordinate safe parallel work, and verify the result with evidence-based quality gates.
+**A general-purpose AI agent orchestration workflow for software, research, operations, and creative projects.** Use it with Codex, Claude Code, Google Antigravity, or T3 Code to understand a project, plan work, route tasks to available specialist skills and agents, coordinate safe parallel work, and verify results with evidence-based quality gates.
 
 [![CI](https://github.com/NAVANEETHVVINOD/agent-orchestrator/actions/workflows/package-ci.yml/badge.svg)](https://github.com/NAVANEETHVVINOD/agent-orchestrator/actions/workflows/package-ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 <p align="center"><img src="assets/icon.svg" alt="Pixel-art Yggdrasil tree representing routed specialist agents" width="128" height="128"></p>
 
-AGENT ORCHESTRATOR is an open-source workflow package with a deterministic Rust planning kernel. It helps an AI coding assistant understand a repository, split a goal into scoped tasks, select relevant skills and host-provided agents, run independent tasks in bounded waves, and converge through review, security, QA and release checks.
+AGENT ORCHESTRATOR is an open-source, project-agnostic agent workflow package with a deterministic Rust planning kernel. It helps an AI assistant understand a project, break any goal into scoped tasks, select relevant skills and host-provided agents, run independent tasks in bounded waves, and converge through review and fit-for-purpose quality checks. Software engineering is a supported use case, not the product boundary: the same workflow can support research, documentation, planning, analysis, design, and other multi-step work.
 
-The project works across application domains and technology stacks. It does not assume a fixed agent roster or replace the capabilities and permission system of the host.
+The project works across domains and technology stacks. It does not assume a fixed agent roster or replace the capabilities and permission system of the host. The workflow adapts its checks to the task; security, code tests, and release gates apply when relevant, while non-software work uses appropriate review and evidence checks.
 
 ## What it does
 
@@ -19,6 +19,12 @@ The project works across application domains and technology stacks. It does not 
 - **Gate the result:** require inspected artifacts, current-source checks, independent review and correction of findings before delivery.
 - **Validate locally:** use Rust CLI/MCP tools to check workflow records, task plans, route proposals and evidence-record shapes.
 - **Preserve user control:** the host owns live agent discovery, permission checks, dispatch, persistence and external actions.
+
+## Why use an agent orchestrator?
+
+AI assistants can do more than answer one prompt, but multi-step work needs coordination: clarify the outcome, keep tasks small, respect dependencies, avoid conflicting edits, inspect what agents actually produced, and verify the final result. This repository provides a reusable workflow and planning kernel for those steps. It supports single-agent work when parallel agents are unavailable and bounded multi-agent work when the host exposes suitable agents and permissions.
+
+It is not an autonomous business platform, hosted agent service, or universal agent runtime. The host remains responsible for model access, live tools, identity, permissions, and dispatch. The Rust tools validate plans and records; they do not claim that proposed work ran.
 
 ## How the Yggdrasil workflow works
 
@@ -78,9 +84,11 @@ See [host capabilities and limits](docs/CAPABILITIES.md) and the [cross-host rel
 
 The design reviewed ideas from [gstack](https://github.com/garrytan/gstack), [pstack](https://github.com/cursor/plugins/tree/main/pstack), [Matt Pocock's skills](https://github.com/mattpocock/skills), and [Karpathy's LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). Their high-level lessons inform project discovery, focused routing, independent review and maintained project knowledge. Their installers, scripts, skill catalogs and host-specific assumptions are not bundled. See [source snapshots and attribution](docs/RESEARCH.md).
 
-## Roadmap
+## Project status and roadmap
 
-The planner and bounded workflow validator exist today. Production release work remains: implement and version the host adapter contract, validate fresh installs and real workflows in each supported host, and complete exact-candidate security/privacy and release checks. Track current acceptance criteria in [release readiness](docs/RELEASE-READINESS.md) and [the task ledger](docs/TASK-LIST.md).
+Implemented today: the portable `global-orchestrator` router and specialist skills; a Rust planning kernel and local stdio MCP server; bounded dependency-aware planning and routing proposals; declarative role/workflow validation; a versioned host-adapter contract with schema, example, and CLI validator; package validation; Linux/Windows CI; and release/privacy/security documentation.
+
+Still in progress: prove fresh installation and representative workflows in each claimed host; implement host-specific adapters only where evidence shows they are needed; complete final-candidate security, privacy, dependency, and artifact checks; and prepare release notes and distribution artifacts. Claude Code is not available in the current user environment, and separate Codex app and Antigravity GUI workflows have not yet been verified. See [release readiness](docs/RELEASE-READINESS.md), [the task ledger](docs/TASK-LIST.md), and the [open GitHub roadmap issues](https://github.com/NAVANEETHVVINOD/agent-orchestrator/issues).
 
 ## Contributing and license
 
