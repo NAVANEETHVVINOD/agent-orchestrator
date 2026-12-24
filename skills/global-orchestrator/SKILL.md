@@ -5,6 +5,10 @@ description: Plan and deliver software projects through requirements questions, 
 
 # Global orchestrator
 
+This router serves any project domain. Business, legal and finance work is an
+optional domain leaf, not the definition of orchestration. Select one focused route
+from the user's goal and live host capabilities; do not load every skill by default.
+
 ## Choose the smallest effective workflow
 
 Start with the requested outcome, observable acceptance check and affected systems.
@@ -48,6 +52,11 @@ running the whole catalog for every task.
 Use a domain skill alongside the smallest useful worker/reviewer perspective. A
 capability review does not imply installation; QA and evidence review do not replace
 each other; project knowledge does not imply automatic indexing or a vector service.
+
+For every routed task, state why the selected playbook fits, its required inputs,
+expected artifact and acceptance check. If a route is unavailable or unsuitable,
+abstain and use the smallest safe host-supported fallback. A skill name does not prove
+that the host can invoke it.
 
 ## Model proposal and host authority
 

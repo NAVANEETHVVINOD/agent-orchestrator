@@ -1,9 +1,18 @@
 ---
 name: project-discovery
-description: Clarify software project requirements and unresolved product/stack/data/UX choices before dependent implementation.
+description: Clarify project goals, domain language, requirements, constraints, and material unresolved choices before dependent work.
 ---
 
 # Project Discovery
+
+## Clarify domain language
+
+For unfamiliar or project-specific terms, ask for a concrete example and meaning
+before encoding them in schemas, APIs, UI labels or task plans. Preserve the user's
+wording, distinguish confirmed definitions from assumptions, and check whether the
+term differs between code, documentation and stakeholder usage. Do not turn jargon
+into requirements without confirming the behavior it describes. Independent research
+can continue while dependent decisions wait.
 
 Inspect supplied answers and existing project evidence first: repository instructions,
 working-tree changes, root guidance, the existing project knowledge base, code layout,
