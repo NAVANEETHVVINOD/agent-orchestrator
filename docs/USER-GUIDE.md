@@ -5,6 +5,11 @@ The same package supports different projects, languages and tool collections.
 Availability depends on your account, host and workspace; installation alone does
 not provide independent agents, local execution or access to connected services.
 
+Start with the task and repository in front of you. Use project context and host
+capabilities to choose a route; load a domain-specific skill only when the user task
+needs it. See the [host adapter contract](ADAPTER-CONTRACT.md) for model, host,
+worker and Rust-kernel responsibilities.
+
 ## First project conversation
 
 Describe your outcome and open the intended project. The coordinator reads existing
@@ -75,6 +80,6 @@ work; this package creates no background service. Native agent communication sta
 within the active task tree. Other chats and external services retain their own
 authorization boundaries.
 
-See [role catalog](ROLE-CATALOG.md), [lifecycle](PIPELINE.md),
+See [agent architecture and role mapping](AGENT-ARCHITECTURE.md), [lifecycle](PIPELINE.md),
 [capability limits](CAPABILITIES.md), [capability creation](CAPABILITY-LIFECYCLE.md),
 [knowledge and decisions](KNOWLEDGE-AND-DECISIONS.md) and [installation](INSTALL.md).

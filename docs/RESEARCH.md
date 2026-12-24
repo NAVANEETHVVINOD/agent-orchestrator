@@ -90,5 +90,30 @@ calibration, safety or permission. Laya's current publisher warnings and Jev's d
 confidence semantics require project-specific evaluation. Popularity and API compatibility
 cannot substitute for actual evidence or a dependency/security review.
 
-Application adapter and skill source snapshots are recorded in [OPEN-SOURCE-CAPABILITIES.md](OPEN-SOURCE-CAPABILITIES.md).
+## Application adapters and workflow skill sources
+
+Read-only review snapshots checked 24 December 2026. These projects are workflow
+references, not runtime dependencies. The portable package adapts only high-level
+methods that fit its existing host-owned execution boundary.
+
+| Source | Snapshot and license | Transferable idea / boundary |
+| --- | --- | --- |
+| [gstack](https://github.com/garrytan/gstack) | `225af3000430af6e11444301a2f7144c9fbe424b`; MIT, with a root NOTICE | Evidence-backed review and real-browser QA are useful patterns. Its setup installs host skills/helpers and may bootstrap browser assets; it is not part of this plugin. README benchmark claims were not independently reproduced. |
+| [pstack](https://github.com/cursor/plugins/tree/main/pstack) | `b4dd22336193349fc85f21956cda8abb8e7ae0cb`, `pstack/`; MIT | A short router can select task playbooks. The reviewed source is Cursor-first, maps models by fixed provider names, and includes unattended merge routes; those assumptions are not imported. |
+| [Matt Pocock skills](https://github.com/mattpocock/skills) | `688f28b1fffc493a91d0d92f4a41ec1a8a853194`; MIT | Interview for domain language, reproduce the exact bug, and review standards separately from spec acceptance. Tracker setup and upstream skill files are not bundled. |
+| [Andrej Karpathy's LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) | `ac46de1ad27f92b28ac95459c782c07f6b8c964a`; no license file in the retrieved gist | Keep evidence sources separate from a maintained, linked project knowledge summary and the instructions that govern its updates. Use this as a high-level idea only; do not copy its wording. |
+
+All four sources overlap existing project-discovery, project-knowledge, project-qa,
+project-evidence-review and project-release skills. They do not justify adding another
+general orchestrator or importing their installers, hooks, scripts, model maps or full
+skill catalogs. Their local source clones are retained under the Git-ignored
+`support/research/` directory for provenance review; none is a build dependency.
+
+The previously reviewed CLI-Anything project is HKUDS/CLI-Anything at
+`34f519533bc175d2fe287ab8316b0dd99bb9cc43`. Its application-specific harness pattern
+can be useful where an app has an existing backend or interface. The documented
+generated harness is Python/Click, not a Rust runtime replacement. Read-only review
+found mutable registry installation, shell-executing installer paths and telemetry in
+the hub; no installer or harness was executed. Reuse only a separately reviewed,
+version-pinned adapter with real target-application E2E.
 

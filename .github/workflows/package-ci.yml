@@ -20,6 +20,7 @@ jobs:
       - run: rustup toolchain install 1.94.1 --profile minimal --component rustfmt --component clippy
       - run: cargo +1.94.1 fmt --check
       - run: cargo +1.94.1 clippy --locked --all-targets -- -D warnings
+      - run: cargo +1.94.1 run --locked -- validate-workflow --input examples/project-workflow.json
       - run: cargo +1.94.1 run --locked -- validate-package --root .
   test:
     strategy:

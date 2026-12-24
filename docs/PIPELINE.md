@@ -12,7 +12,7 @@ agent independently bombard the user or rewrite shared requirements.
 
 | Phase | Primary owner / useful perspective | Output under docs/ | Transition criterion |
 | --- | --- | --- | --- |
-| Intake and research | Coordinator + project_planner | project/requirements.md, decisions/open-questions.md, research/sources.md | Intended outcome, users, scope and material constraints resolved |
+| Intake and project understanding | Coordinator + project_planner + evidence_explorer | One compact project knowledge file when useful; separate requirement, decision or source records only when the scope needs them | Current stack and conventions are evidenced; intended outcome, users, scope and material constraints are clear |
 | Design and architecture | solution_architect + ux_planner when applicable | architecture/overview.md, architecture/data-and-api.md, design/experience.md, design/wireframes.md | Stack/data/API/UX choices align with confirmed requirements; unresolved decisions explicitly block affected work |
 | Delivery planning | Coordinator + project_planner | project/plan.md, project/task-ledger.md | Dependency-ordered tasks have owners, acceptance criteria and verification plan |
 | Implementation | scoped_implementer / worker + domain skills | Updated affected design/contracts/decisions | Actual artifacts satisfy the assigned behavior; outputs ready for independent inspection |
@@ -34,6 +34,12 @@ The optional [Rust planning kernel](PLANNING-KERNEL.md) can validate a versioned
 project plan, propose bounded work waves, render its chart and apply reported
 transitions. The coordinator supplies actual runtime capacity and capabilities,
 dispatches through the host and verifies outputs. The kernel does not run the lifecycle.
+
+The model proposes tasks and routes from project context. The host verifies live
+capabilities and authorization before dispatch; workers return bounded artifacts and
+actual outcomes; the Rust kernel validates records and conflicts. See the
+[host adapter contract](ADAPTER-CONTRACT.md) for the proposed provider-neutral
+boundary and the limits of the current implementation.
 
 Before production implementation, ask the human about unresolved choices that affect
 product scope, security/data handling, UX or meaningful cost. Present a concrete

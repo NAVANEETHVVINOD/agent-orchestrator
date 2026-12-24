@@ -95,9 +95,10 @@ pub fn validate(input: &Path) -> Result<Value> {
         .follow_links(false)
         .into_iter()
         .filter_entry(|e| {
-            ![".git", "target", "__pycache__"]
+            !([".git", "target", "__pycache__"]
                 .iter()
                 .any(|n| e.file_name() == *n)
+                || (e.depth() == 1 && e.file_type().is_dir() && e.file_name() == "support"))
         });
     let mut count = 0;
     for entry in walker {

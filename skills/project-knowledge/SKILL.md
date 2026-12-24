@@ -1,12 +1,31 @@
 ---
 name: project-knowledge
-description: Decide whether a project needs retrieval or RAG, plan its knowledge sources and implement or evaluate the selected approach within authorized data boundaries. Use for document-backed answers or project knowledge; avoid mandatory indexing for routine edits.
+description: Understand a project and maintain a compact, source-grounded knowledge base; evaluate optional retrieval or RAG only when it has a measurable need. Avoid mandatory indexing for routine edits.
 ---
 
 # Project knowledge and optional RAG
 
+For an existing project, first build an accurate working model from its instructions,
+source tree, configuration, tests, docs and current Git state. For substantial or
+repeated work, maintain one concise, source-grounded project knowledge base under
+`docs/`. Reuse an existing canonical overview when it already serves this purpose.
+
+Keep the summary useful for future tasks: product goal and boundaries, actual stack,
+component map, domain terms that affect behavior, verified development and QA
+commands, data/security constraints, important decisions and open questions, and
+links to detailed sources. Cite paths, symbols or document sections for material
+facts. Label inferences and unknowns, and record the source revision/date when facts
+may drift. Preserve original code, docs and
+evidence as the source of truth; the knowledge base is a navigational synthesis, not a
+second implementation spec or a copied document archive.
+
+Refresh only facts affected by new evidence. Check links and conflicting sources, keep
+one home per durable fact, and update the index when a canonical document moves. Do
+not add empty scaffolds or create a knowledge file for a one-line change with no future
+reuse value.
+
 Inspect the question, corpus and existing search tools before proposing RAG. A small
-repository or a few documents may need direct reads, rg or existing keyword search.
+repository or a few documents may need direct reads, `rg` or existing keyword search.
 Use retrieval when the relevant corpus exceeds practical context, changes often or
 needs source-grounded answers. RAG does not guarantee correct answers or remove
 hallucinations. Record a baseline and measurable acceptance criteria first.

@@ -34,7 +34,30 @@ complete local work and identify the missing endpoint/auth. Follow a2a-boundary.
 before sending an external task. Do not fabricate Agent Cards, task IDs, tool outputs
 or successful connection state.
 
-Relevant installed examples include Figma, Firecrawl, Supabase, Firebase and document
-tools, but availability differs by session. Select them only for their actual job and
-read the applicable entry skill. Existing safety findings still apply: routing a tool
-does not clear its vulnerabilities, make remote data private or enforce a sandbox.
+## Provider routing and handoffs
+
+Use native agents when parent-model inheritance is intended. In T3 Code, query orchestrator_capabilities
+before the first delegate_task. When a lane resolves to a different model, effort or account, use a delegate with explicit target options, including when both profiles run Codex. A native role changes the assignment, not the inherited model. Use a delegate for an explicitly
+selected profile or model. Follow the returned next instruction. Other hosts should
+use their own discovered equivalents. The optional planning MCP proposes work.
+The host dispatches it and the lead validates the result.
+
+1. Filter by permission, data boundary, tool support and availability. Respect an
+   explicit provider choice. If it fails, report the reason.
+   Switch a user-selected provider or model only with explicit authorization.
+2. For eligible routes use fresh account-specific limits when available. Record the
+   source, window, reset and observation time. Mark missing or stale limits unknown.
+   Separate subscription headroom, token counts and cost. Do not sum windows or
+   count aliases twice. A configured default does not prove which model ran. Record the executed provider and model once the result is available. Report mismatches before assigning another wave.
+3. Select the least complex route that can meet the acceptance check. Reserve deeper
+   review for consequential or ambiguous decisions. Limit concurrent jobs by host
+   capacity and independent ownership. Avoid duplicate work and permanent fan-out.
+4. Send one bounded brief per assignment. Include task ID, input revision, question,
+   permitted tools, data scope, output owner, dependency and acceptance test.
+5. Require an evidence return with actual provider if exposed, result, changed paths,
+   checks, uncertainty and next action. Check the artifact before accepting. Return
+   defects to the owner. Stop retrying unchanged failures and keep partial work.
+
+Do not put account identifiers, machine paths, credentials or fixed model rankings in
+portable instructions. Keep local preferences in the authorized workspace. A quota
+report must omit secrets and distinguish exhausted, unavailable and unknown.

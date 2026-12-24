@@ -5,13 +5,16 @@ AGENT ORCHESTRATOR is a plugin authored by NAVANEETH under Apache-2.0. The relea
 MCP facade and workflow validator not present in the 0.3.0 archive. OpenAI directory
 approval is separate.
 
+For a compact map of the current product, code, boundaries and canonical references,
+start with the [project knowledge base](PROJECT-KNOWLEDGE.md).
+
 - [Install and use](INSTALL.md)
 - [Project onboarding and existing tools](USER-GUIDE.md)
-- [Agent role catalog](ROLE-CATALOG.md)
 - [Capability research, creation and adoption](CAPABILITY-LIFECYCLE.md)
 - [Optional knowledge and decision routing](KNOWLEDGE-AND-DECISIONS.md)
 - [Project lifecycle](PIPELINE.md)
 - [Agent architecture and capability mapping](AGENT-ARCHITECTURE.md)
+- [Host adapter contract](ADAPTER-CONTRACT.md)
 - [Live goal-linked task list](TASK-LIST.md)
 - [Host capabilities and limits](CAPABILITIES.md)
 - [Public submission](PUBLICATION.md)
@@ -33,4 +36,3 @@ approval is separate.
 
 Required manifest/skill/entry files remain in standard locations. Narrative Markdown
 guides live here under docs/. Frameworks and other plugins are not bundled.
-- [Open-source capability shortlist](OPEN-SOURCE-CAPABILITIES.md)
