@@ -82,7 +82,7 @@ See [host capabilities and limits](docs/CAPABILITIES.md) and the [cross-host rel
 
 ## Workflow references
 
-The design reviewed ideas from [gstack](https://github.com/garrytan/gstack), [pstack](https://github.com/cursor/plugins/tree/main/pstack), [Matt Pocock's skills](https://github.com/mattpocock/skills), and [Karpathy's LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). Their high-level lessons inform project discovery, focused routing, independent review and maintained project knowledge. Their installers, scripts, skill catalogs and host-specific assumptions are not bundled. See [source snapshots and attribution](docs/RESEARCH.md).
+The workflow incorporates selected patterns reviewed from [gstack](https://github.com/garrytan/gstack), [pstack](https://github.com/cursor/plugins/tree/main/pstack), [Matt Pocock's skills](https://github.com/mattpocock/skills), and [Karpathy's LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f): evidence-backed review and browser QA, focused task routing, domain-language clarification with separate spec and standards review, and linked project knowledge. These are implemented as native instructions in existing skills, not copied runtimes. Their installers, scripts, catalogs and host-specific assumptions are not bundled. See [source snapshots and attribution](docs/RESEARCH.md).
 
 ## Project status and roadmap
 

@@ -109,6 +109,21 @@ general orchestrator or importing their installers, hooks, scripts, model maps o
 skill catalogs. Their local source clones are retained under the Git-ignored
 `support/research/` directory for provenance review; none is a build dependency.
 
+## Implemented adaptations
+
+These patterns now have explicit workflow behavior in the portable skills:
+
+| Source pattern | Native implementation | Boundary |
+| --- | --- | --- |
+| gstack | `project-evidence-review` traces findings to artifacts and separates acceptance fit from engineering standards; `project-qa` defines evidence-backed real browser checks when browser control exists | No gstack runtime, browser bootstrap or automated reviewer is bundled; unavailable browser access remains unverified |
+| pstack | `global-orchestrator` selects a focused playbook and requires route fit, inputs, expected artifact and acceptance check | Routing is a model/host workflow. Rust score/record checks do not dispatch an agent |
+| Matt Pocock skills | `project-discovery` clarifies domain vocabulary with examples; `project-evidence-review` separates spec acceptance from engineering standards | No upstream skill files or tracker setup are copied |
+| Karpathy LLM Wiki | `project-knowledge` keeps a concise source-linked project summary and refreshes only affected facts | No automatic indexing, conversation scraping or required vector service |
+
+These are authored adaptations inspired by the reviewed sources, not implementations
+of their code or products. Keep each behavior attached to the relevant existing skill
+and verify it against real host capabilities when the skill is exercised.
+
 The previously reviewed CLI-Anything project is HKUDS/CLI-Anything at
 `34f519533bc175d2fe287ab8316b0dd99bb9cc43`. Its application-specific harness pattern
 can be useful where an app has an existing backend or interface. The documented
