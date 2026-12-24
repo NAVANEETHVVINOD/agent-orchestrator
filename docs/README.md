@@ -19,6 +19,7 @@ start with the [project knowledge base](PROJECT-KNOWLEDGE.md).
 - [Host capabilities and limits](CAPABILITIES.md)
 - [Public submission](PUBLICATION.md)
 - [Open-source release readiness](RELEASE-READINESS.md)
+- [Contributor guide](../CONTRIBUTING.md)
 - [Business options and monetization limits](MONETIZATION.md)
 - [Security and data handling](SECURITY.md)
 - [Validation evidence](VALIDATION.md)

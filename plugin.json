@@ -2,11 +2,15 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agent-orchestrator",
   "version": "0.4.0",
-  "description": "Project planning, capability research and creation, optional retrieval and evidence-based delivery.",
+  "description": "Project-agnostic AI agent orchestration for coding workflows: plan tasks, route specialist skills, coordinate scoped parallel work, and verify delivery with evidence-based gates.",
   "license": "Apache-2.0",
   "keywords": [
     "project planning",
     "agent orchestration",
+    "AI coding agents",
+    "multi-agent workflow",
+    "parallel agent coordination",
+    "software development workflow",
     "quality assurance",
     "security review",
     "documentation"

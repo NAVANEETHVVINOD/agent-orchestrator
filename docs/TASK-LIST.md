@@ -45,6 +45,10 @@ autonomous scheduling is implied.
 | T21 | ✓ | Review gstack, pstack, Matt Pocock skills and Karpathy's LLM Wiki; adapt non-overlapping ideas | Coordinator + read-only reviewer | T20 | Pinned source snapshots and licenses recorded in [RESEARCH.md](RESEARCH.md); no installers/tests run and no upstream catalogs copied; refined existing discovery, knowledge, QA and evidence-review skills | Reassess exact source revisions before any future adoption |
 | T22 | ✓ | Remove reproducible caches, keep support material under one ignored folder and consolidate redundant docs | Coordinator | T20 | Removed reproducible build outputs; preserved release archives, pinned research and the local executable under support/; .gitignore and package validation exclude that folder; duplicate role and shortlist pages were consolidated | Rebuild caches only when needed; refresh release inventory before a future package release |
 
+### T23 — Refresh public README discoverability, project logo and contributor/security entry points
+
+**Status:** complete. README describes real host limits, links all four requested workflow references, and lists host status and validation commands. The SVG is a native pixel-art Yggdrasil tree. Contributor and security policy entry points were added. GitHub repository About description/topics still need a repository-settings write capability.
+
 Actual native agents remain responsible for authorized execution. MCP connects tools;
 A2A connects an explicitly selected external service. Neither protocol supplies a
 review pass, user authority, provider account or live connection by itself.
